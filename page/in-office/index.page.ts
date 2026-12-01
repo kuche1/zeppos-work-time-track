@@ -28,7 +28,7 @@ Page({
 
     timer = setInterval(
       () => {
-        const now_num = Date.now();
+        const now_num = Date.now(); // 1_000 = 1sec
         const now_str = String(now_num);
 
         // this does not work if the passed value is a number
