@@ -1,5 +1,5 @@
-import { Screen } from "../../utils/screen.js";
-import { MusicPlayer } from "../../utils/music_player.js";
+import { Screen } from "../../utils/proj01/screen.js";
+import { MusicPlayer } from "../../utils/proj01/music_player.js";
 
 let music_player: MusicPlayer | null = null;
 

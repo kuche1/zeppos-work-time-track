@@ -1,7 +1,7 @@
 import { replace } from "@zos/router";
-import { Screen } from "../../utils/screen.js";
-import { AnimationRadar } from "../../utils/ai_animation_radar.js";
-import { MusicPlayer } from "../../utils/music_player.js";
+import { Screen } from "../../utils/proj01/screen.js";
+import { AnimationRadar } from "../../utils/proj01/ai_animation_radar.js";
+import { MusicPlayer } from "../../utils/proj01/music_player.js";
 
 let radar_animation: AnimationRadar | null = null;
 let music_player: MusicPlayer | null = null;
