@@ -24,5 +24,17 @@ Page({
       align_v: hmUI.align.CENTER_V,
       text_style: hmUI.text_style.NONE, // or WRAP for multi-line text
     });
+
+    setTimeout(
+      () => {
+        var now_num = Date.now();
+        const now_str = String(now_num);
+
+        // this does not work if the passed value is a number
+        // rather than a str
+        label.setProperty(hmUI.prop.TEXT, now_str);
+      },
+      1_000,
+      );
   },
 });

@@ -18,5 +18,10 @@ Page({
             align_v: hmUI.align.CENTER_V,
             text_style: hmUI.text_style.NONE, // or WRAP for multi-line text
         });
+        setTimeout(() => {
+            var now_num = Date.now();
+            const now_str = String(now_num);
+            label.setProperty(hmUI.prop.TEXT, now_str);
+        }, 1_000);
     },
 });
