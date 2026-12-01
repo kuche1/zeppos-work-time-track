@@ -1,19 +1,13 @@
-import { log as Logger } from "@zos/utils";
 import { Screen } from "../../utils/screen.js";
 import { MusicPlayer } from "../../utils/music_player.js";
-
-const logger = Logger.getLogger("show-gooners");
 
 let music_player: MusicPlayer | null = null;
 
 Page({
   onInit() {
-    logger.debug("page onInit invoked");
   },
 
   build() {
-    logger.debug("page build invoked");
-
     const screen = new Screen(false);
 
     screen.print_text('GOONER DETECTED', 40, 0xff0000);
@@ -44,7 +38,6 @@ Page({
   },
 
   onDestroy() {
-    logger.debug("page onDestroy invoked");
     music_player?.destroy();
   },
 });
