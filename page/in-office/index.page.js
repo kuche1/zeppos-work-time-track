@@ -2,9 +2,12 @@
 import * as hmUI from "@zos/ui";
 import { px } from "@zos/utils";
 import { ScreenScale } from "../../utils/screen_scale";
+import { localStorage } from "@zos/storage";
 let timer;
 Page({
     build() {
+        // localStorage.clear();
+        localStorage.setItem("last-office-enter", Date.now());
         const ss = new ScreenScale();
         const w = ss.x(0.8);
         const h = ss.y(0.2);
