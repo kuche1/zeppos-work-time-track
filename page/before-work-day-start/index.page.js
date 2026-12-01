@@ -1,37 +1,33 @@
-import { Screen } from "../../utils/proj01/screen.js";
-import { MusicPlayer } from "../../utils/proj01/music_player.js";
-let music_player = null;
+import * as hmUI from "@zos/ui";
+import { px } from "@zos/utils";
+import { ScreenScale } from "../../utils/screen_scale";
 Page({
+    // state: {
+    //   text: 'heeeeloooooo'
+    // },
     onInit() {
     },
     build() {
-        const screen = new Screen(false);
-        screen.print_text('GOONER DETECTED', 40, 0xff0000);
-        screen.print_text('犹太人 tracker 6000', 40, 0xffff00);
-        screen.print_text('(feet_licker6000)', 40, 0xffff00);
-        screen.print_image("image/gooner.png");
-        screen.next_horizontal_screen();
-        screen.print_text("Exibit A", 40, 0x00ff00);
-        screen.print_image('image/proof0.png');
-        screen.next_horizontal_screen();
-        screen.print_text("Exibit B", 40, 0x00ff00);
-        screen.print_image('image/proof1.png');
-        // screen.next_horizontal_screen();
-        // screen.print_text("Exibit C", 40, 0x00ff00);
-        // screen.print_image('image/proof2.png');
-        // screen.next_horizontal_screen();
-        // screen.print_text("Exibit D", 40, 0x00ff00);
-        // screen.print_image('image/proof3.png');
-        screen.next_horizontal_screen();
-        screen.print_text("Exibit C", 40, 0x00ff00);
-        screen.print_image('image/proof4.png');
-        screen.next_horizontal_screen();
-        screen.print_text("Exibit D", 40, 0x00ff00);
-        screen.print_image('image/proof5.png');
-        screen.finish_screen_setup();
-        music_player = new MusicPlayer("detected.mp3", () => { });
+        const ss = new ScreenScale();
+        const button_w = ss.x(0.8);
+        const button_h = ss.y(0.2);
+        const space_x = (ss.x(1.0) - button_w) / 2;
+        const space_y = (ss.y(1.0) - button_h) / 2;
+        const button = hmUI.createWidget(hmUI.widget.BUTTON, {
+            x: space_x,
+            y: space_y,
+            w: button_w,
+            h: button_h,
+            radius: px(16),
+            normal_color: 0x333333,
+            press_color: 0x666666,
+            text: "Start work",
+            text_size: px(36),
+            click_func: () => {
+                button.setProperty(hmUI.prop.TEXT, "Started!");
+            },
+        });
     },
     onDestroy() {
-        music_player?.destroy();
     },
 });
