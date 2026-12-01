@@ -29,12 +29,12 @@ Page({
       y: space_y,
       w: button_w,
       h: button_h,
-      radius: px(16),
       normal_color: 0x333333,
       press_color: 0x666666,
       text: "Start work",
       text_size: px(36),
       click_func: () => {
+        // TODO: also emit a vibration
         button.setProperty(hmUI.prop.TEXT, "Started");
       },
     });
