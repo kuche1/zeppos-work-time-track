@@ -25,7 +25,7 @@ Page({
     const space_x = (ss.x(1.0) - button_w) / 2;
     const space_y = (ss.y(1.0) - button_h) / 2;
 
-    const button = hmUI.createWidget(hmUI.widget.BUTTON, {
+    hmUI.createWidget(hmUI.widget.BUTTON, {
       x: space_x,
       y: space_y,
       w: button_w,

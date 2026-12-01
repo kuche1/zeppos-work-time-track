@@ -4,13 +4,17 @@ set -euo pipefail
 
 #########################################
 
+CODE="page/ utils/"
+
+#########################################
+
 # cwd
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 #########################################
 
 # delete old js
-find page/ utils/ -name '*.js' -delete
+find $CODE -name '*.js' -delete
 
 #########################################
 
@@ -28,7 +32,7 @@ echo 'vvv ========== Static Analysis 2/2 ========== vvv'
 ## actually, i think this is for the .lock (as to speak) file
 
 # linter
-npx eslint utils
+npx eslint $CODE
 # if you dont have this installed you will get a prompt
 
 echo '^^^ ========== Done ========== ^^^'

@@ -3,7 +3,8 @@
 import * as hmUI from "@zos/ui";
 import { px } from "@zos/utils";
 import { ScreenScale } from "../../utils/screen_scale";
-import { replace } from "@zos/router";
+
+let timer: number | undefined;
 
 Page({
   build() {
@@ -25,9 +26,9 @@ Page({
       text_style: hmUI.text_style.NONE, // or WRAP for multi-line text
     });
 
-    setTimeout(
+    timer = setInterval(
       () => {
-        var now_num = Date.now();
+        const now_num = Date.now();
         const now_str = String(now_num);
 
         // this does not work if the passed value is a number
@@ -35,6 +36,10 @@ Page({
         label.setProperty(hmUI.prop.TEXT, now_str);
       },
       1_000,
-      );
+    );
   },
+
+  onDestroy() {
+    clearInterval(timer);
+  }
 });
