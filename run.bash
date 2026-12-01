@@ -14,10 +14,14 @@ find page/ utils/ -name '*.js' -delete
 
 #########################################
 
+echo 'vvv ========== Static Analysis 1/2 ========== vvv'
+
 # check types, generate .js
 tsc
 
 #########################################
+
+echo 'vvv ========== Static Analysis 2/2 ========== vvv'
 
 # dependency:
 # npm i -D eslint typescript-eslint typescript
@@ -26,6 +30,8 @@ tsc
 # linter
 npx eslint utils
 # if you dont have this installed you will get a prompt
+
+echo '^^^ ========== Done ========== ^^^'
 
 #########################################
 
