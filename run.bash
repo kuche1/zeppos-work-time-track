@@ -41,7 +41,7 @@ echo '^^^ ========== Done ========== ^^^'
 
 #########################################
 
-zeus build
+# zeus build
 # this will automatically delete the old package from dist/
 
 zeus install --path . --target 'Amazfit Bip Max'
