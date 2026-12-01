@@ -15,7 +15,7 @@ Page({
     build() {
         const ss = new ScreenScale();
         const button_w = ss.x(0.8);
-        const button_h = ss.y(0.2);
+        const button_h = ss.y(0.4);
         const space_x = (ss.x(1.0) - button_w) / 2;
         const space_y = (ss.y(1.0) - button_h) / 2;
         const button = hmUI.createWidget(hmUI.widget.BUTTON, {
