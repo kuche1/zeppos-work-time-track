@@ -30,7 +30,8 @@
         "page": {
           "pages": [
             "page/home/index.page",
-            "page/before-work-day-start/index.page"
+            "page/before-work-day-start/index.page",
+            "page/in-office/index.page"
           ]
         }
       },
