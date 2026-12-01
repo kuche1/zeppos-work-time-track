@@ -1,8 +1,8 @@
 {
   "configVersion": "v3",
   "app": {
-    "appId": 25374,
-    "appName": "Gooner Detector",
+    "appId": 26840,
+    "appName": "Work Time Track",
     "appType": "app",
     "version": {
       "code": 1,
