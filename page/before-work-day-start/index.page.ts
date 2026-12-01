@@ -5,7 +5,7 @@ import { KEY_EVENT_CLICK, KEY_SELECT, offKey, onKey } from "@zos/interaction";
 import { log as Logger } from "@zos/utils";
 // import { KEY_BACK, KEY_HOME, KEY_UP, KEY_DOWN, KEY_SHORTCUT } from "@zos/interaction";
 
-const logger = Logger.getLogger("before-work-day-start");
+// const logger = Logger.getLogger("before-work-day-start");
 
 Page({
   // state: {
