@@ -39,21 +39,21 @@ Page({
       },
     });
 
-    onKey({
-      callback: (key, keyEvent) => {
-        // logger.debug(`BACK=${KEY_BACK} SELECT=${KEY_SELECT} HOME=${KEY_HOME} UP=${KEY_UP} DOWN=${KEY_DOWN} SHORTCUT=${KEY_SHORTCUT}`);
-        // logger.debug("pressed (" + key + ") with (" + keyEvent + ")");
-
-        // TODO: verify that this indeed is the correct physical key on the watch
-        // in the simulator this corresponds to pressing enter
-        if (key === KEY_SELECT && keyEvent === KEY_EVENT_CLICK) {
-          button.setProperty(hmUI.prop.TEXT, "Clicked");
-          return true; // do not invoke the default action for that key
-        }
-
-        return false; // invoke the default action for that key
-      },
-    });
+//     onKey({
+//       callback: (key, keyEvent) => {
+//         // logger.debug(`BACK=${KEY_BACK} SELECT=${KEY_SELECT} HOME=${KEY_HOME} UP=${KEY_UP} DOWN=${KEY_DOWN} SHORTCUT=${KEY_SHORTCUT}`);
+//         // logger.debug("pressed (" + key + ") with (" + keyEvent + ")");
+// 
+//         // TODO: verify that this indeed is the correct physical key on the watch
+//         // in the simulator this corresponds to pressing enter
+//         if (key === KEY_SELECT && keyEvent === KEY_EVENT_CLICK) {
+//           button.setProperty(hmUI.prop.TEXT, "Clicked");
+//           return true; // do not invoke the default action for that key
+//         }
+// 
+//         return false; // invoke the default action for that key
+//       },
+//     });
   },
 
   onDestroy() {
