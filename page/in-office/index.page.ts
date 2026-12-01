@@ -3,11 +3,15 @@
 import * as hmUI from "@zos/ui";
 import { px } from "@zos/utils";
 import { ScreenScale } from "../../utils/screen_scale";
+import { localStorage } from "@zos/storage";
 
 let timer: number | undefined;
 
 Page({
   build() {
+    // localStorage.clear();
+    localStorage.setItem("last-office-enter", Date.now());
+
     const ss = new ScreenScale();
 
     const w = ss.x(0.8);
@@ -23,7 +27,6 @@ Page({
       text_size: px(36),
       align_h: hmUI.align.CENTER_H,
       align_v: hmUI.align.CENTER_V,
-      text_style: hmUI.text_style.NONE, // or WRAP for multi-line text
     });
 
     timer = setInterval(

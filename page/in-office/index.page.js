@@ -17,10 +17,9 @@ Page({
             text_size: px(36),
             align_h: hmUI.align.CENTER_H,
             align_v: hmUI.align.CENTER_V,
-            text_style: hmUI.text_style.NONE, // or WRAP for multi-line text
         });
         timer = setInterval(() => {
-            const now_num = Date.now();
+            const now_num = Date.now(); // 1_000 = 1sec
             const now_str = String(now_num);
             // this does not work if the passed value is a number
             // rather than a str
