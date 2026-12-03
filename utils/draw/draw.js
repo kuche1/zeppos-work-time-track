@@ -1,7 +1,8 @@
 // Only some functions return the produced widget, this is intentional as to avoid bloat
-import { ScreenScale } from './screen_scale';
+import { ScreenScale } from '../screen_scale';
 import * as hmUI from '@zos/ui';
 import { px } from '@zos/utils';
+import { Label } from './label';
 export class Draw {
     #ss;
     constructor() {
@@ -12,15 +13,7 @@ export class Draw {
         y = this.#ss.y(y);
         w = this.#ss.x(w);
         h = this.#ss.y(h);
-        const label = hmUI.createWidget(hmUI.widget.TEXT, {
-            x: x, y: y, w: w, h: h,
-            text: text,
-            color: 0xffffff,
-            text_size: px(36),
-            align_h: hmUI.align.CENTER_H, // TODO: are these 2 not the default?
-            align_v: hmUI.align.CENTER_V,
-        });
-        return label;
+        return new Label(x, y, w, h, text);
     }
     button(x, y, w, h, text, on_click) {
         x = this.#ss.x(x);

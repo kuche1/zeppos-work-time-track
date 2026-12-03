@@ -4,7 +4,7 @@
 // import { px } from "@zos/utils"
 // import { ScreenScale } from "../../utils/screen_scale"
 // import { localStorage } from "@zos/storage"
-import { Draw } from '../../utils/draw'
+import { Draw } from '../../utils/draw/draw'
 
 let timer: number | undefined
 
@@ -12,8 +12,17 @@ Page({
     build() {
         const draw = new Draw()
 
-        draw.label(0.1, 0.25, 0.8, 0.1, 'Yay In Office') // TODO: use
+        const label = draw.label(0.1, 0.25, 0.8, 0.1, 'Yay In Office')
+
         draw.button(0.1, 0.45, 0.8, 0.45, 'aasdDSadasdsad', () => { })
+
+        timer = setInterval(
+            () => {
+                const now = Date.now() // 1_000 = 1sec
+                label.setText(now)
+            },
+            1_000,
+        )
 
         //         // localStorage.clear();
         //         localStorage.setItem("last-office-enter", Date.now())

@@ -5,7 +5,7 @@
 // import { log as Logger } from "@zos/utils";
 // import { KEY_BACK, KEY_HOME, KEY_UP, KEY_DOWN, KEY_SHORTCUT } from "@zos/interaction";
 import { replace } from '@zos/router';
-import { Draw } from '../../utils/draw';
+import { Draw } from '../../utils/draw/draw';
 // const logger = Logger.getLogger("before-work-day-start");
 Page({
     // state: {
