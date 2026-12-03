@@ -4,7 +4,7 @@ import * as hmUI from "@zos/ui"
 import { px } from "@zos/utils"
 import { ScreenScale } from "../../utils/screen_scale"
 import { localStorage } from "@zos/storage"
-import { Draw } from "../../utils/draw"
+// import { Draw } from "../../utils/draw"
 
 let timer: number | undefined
 

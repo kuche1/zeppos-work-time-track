@@ -20,7 +20,7 @@ Page({
   build() {
     const draw = new Draw()
 
-    draw.button(0.2, 0.4, 0.6, 0.2, "Start Work Day", () => {
+    draw.button(0.1, 0.4, 0.8, 0.2, "Start Work Day", () => {
       // TODO: vibrate (?)
       replace({ url: "page/in-office/index.page" })
     })
