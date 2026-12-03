@@ -8,11 +8,11 @@ export class Label {
             text: text,
             color: 0xffffff, // TODO: is this stylish enough?
             text_size: px(36),
-            align_h: hmUI.align.CENTER_H, // TODO: are these 2 not the default?
+            align_h: hmUI.align.CENTER_H,
             align_v: hmUI.align.CENTER_V,
         });
     }
-    setText(text) {
+    set_text(text) {
         const text_cooked = text.toString();
         // this works with:
         // - string
