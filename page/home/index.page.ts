@@ -1,4 +1,4 @@
-import { replace } from "@zos/router"
+import { replace } from '@zos/router'
 // import { log as Logger } from "@zos/utils";
 
 // const logger = Logger.getLogger("home");
@@ -10,7 +10,7 @@ Page({
 
   build() {
     // logger.debug("page build invoked");
-    replace({ url: "page/before-work-day-start/index.page" })
+    replace({ url: 'page/before-work-day-start/index.page' })
   },
 
   onDestroy() {

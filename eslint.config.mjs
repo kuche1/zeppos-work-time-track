@@ -9,5 +9,7 @@ export default tseslint.config({
   rules: {
     "@stylistic/semi": ["error", "never"],
     "no-unexpected-multiline": "error",
+    "@stylistic/quotes": ["error", "single", { avoidEscape: true }],
+    "@typescript-eslint/explicit-function-return-type": "error",
   },
 });

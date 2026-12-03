@@ -1,10 +1,26 @@
-import { ScreenScale } from "./screen_scale";
-import * as hmUI from "@zos/ui";
-import { px } from "@zos/utils";
+// Only some functions return the produced widget, this is intentional as to avoid bloat
+import { ScreenScale } from './screen_scale';
+import * as hmUI from '@zos/ui';
+import { px } from '@zos/utils';
 export class Draw {
     #ss;
     constructor() {
         this.#ss = new ScreenScale();
+    }
+    label(x, y, w, h, text) {
+        x = this.#ss.x(x);
+        y = this.#ss.y(y);
+        w = this.#ss.x(w);
+        h = this.#ss.y(h);
+        const label = hmUI.createWidget(hmUI.widget.TEXT, {
+            x: x, y: y, w: w, h: h,
+            text: text,
+            color: 0xffffff,
+            text_size: px(36),
+            align_h: hmUI.align.CENTER_H, // TODO: are these 2 not the default?
+            align_v: hmUI.align.CENTER_V,
+        });
+        return label;
     }
     button(x, y, w, h, text, on_click) {
         x = this.#ss.x(x);
@@ -12,11 +28,8 @@ export class Draw {
         w = this.#ss.x(w);
         h = this.#ss.y(h);
         hmUI.createWidget(hmUI.widget.BUTTON, {
-            x: x,
-            y: y,
-            w: w,
-            h: h,
-            normal_color: 0x333333,
+            x: x, y: y, w: w, h: h,
+            normal_color: 0x333333, // TODO: make this more stylish
             press_color: 0x666666,
             text: text,
             text_size: px(36),

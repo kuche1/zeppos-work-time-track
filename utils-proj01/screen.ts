@@ -1,7 +1,7 @@
-import { getDeviceInfo } from "@zos/device"
-import { px } from "@zos/utils"
-import * as hmUI from "@zos/ui"
-import { setScrollMode, SCROLL_MODE_SWIPER_HORIZONTAL } from "@zos/page"
+import { getDeviceInfo } from '@zos/device'
+import { px } from '@zos/utils'
+import * as hmUI from '@zos/ui'
+import { setScrollMode, SCROLL_MODE_SWIPER_HORIZONTAL } from '@zos/page'
 
 export class Screen {
   device_width

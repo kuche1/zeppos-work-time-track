@@ -1,6 +1,6 @@
-import * as hmUI from "@zos/ui"
-import { px } from "@zos/utils"
-import type { Screen } from "./screen.js"
+import * as hmUI from '@zos/ui'
+import { px } from '@zos/utils'
+import type { Screen } from './screen.js'
 
 // spinning radar that takes up the remaining screen space
 export class AnimationRadar {

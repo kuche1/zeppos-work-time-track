@@ -1,5 +1,5 @@
-import * as hmUI from "@zos/ui";
-import { px } from "@zos/utils";
+import * as hmUI from '@zos/ui';
+import { px } from '@zos/utils';
 // spinning radar that takes up the remaining screen space
 export class AnimationRadar {
     #timer;

@@ -1,8 +1,8 @@
-import { create, id } from "@zos/media"
-import { log as Logger } from "@zos/utils"
-import { DeviceInfo } from "./device_info"
+import { create, id } from '@zos/media'
+import { log as Logger } from '@zos/utils'
+import { DeviceInfo } from './device_info'
 
-const logger = Logger.getLogger("music_player")
+const logger = Logger.getLogger('music_player')
 
 export class MusicPlayer {
   #player
@@ -15,7 +15,7 @@ export class MusicPlayer {
     const device_info = new DeviceInfo()
 
     if (!device_info.has_speaker()) {
-      logger.debug("device has no speaker")
+      logger.debug('device has no speaker')
       // the event listener for `this.#player.event.PREPARE` below
       // will not work
 
@@ -42,7 +42,7 @@ export class MusicPlayer {
         if (ok) {
           this.#player.start()
         } else {
-          logger.debug("could not load music")
+          logger.debug('could not load music')
           on_complete()
         }
       },

@@ -1,7 +1,7 @@
-import { create, id } from "@zos/media";
-import { log as Logger } from "@zos/utils";
-import { DeviceInfo } from "./device_info";
-const logger = Logger.getLogger("music_player");
+import { create, id } from '@zos/media';
+import { log as Logger } from '@zos/utils';
+import { DeviceInfo } from './device_info';
+const logger = Logger.getLogger('music_player');
 export class MusicPlayer {
     #player;
     constructor(src, on_complete) {
@@ -10,7 +10,7 @@ export class MusicPlayer {
         // `this.#player.getDuration()` returns 0 in the simulator
         const device_info = new DeviceInfo();
         if (!device_info.has_speaker()) {
-            logger.debug("device has no speaker");
+            logger.debug('device has no speaker');
             // the event listener for `this.#player.event.PREPARE` below
             // will not work
             let timeout_ms = 3000;
@@ -29,7 +29,7 @@ export class MusicPlayer {
                 this.#player.start();
             }
             else {
-                logger.debug("could not load music");
+                logger.debug('could not load music');
                 on_complete();
             }
         });

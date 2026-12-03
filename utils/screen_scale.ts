@@ -1,4 +1,4 @@
-import { getDeviceInfo } from "@zos/device"
+import { getDeviceInfo } from '@zos/device'
 
 export class ScreenScale {
   #device_width

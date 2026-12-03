@@ -1,4 +1,4 @@
-import { getDeviceInfo } from "@zos/device";
+import { getDeviceInfo } from '@zos/device';
 export class DeviceInfo {
     #device_info;
     // specifying the type here is not really mandatory
@@ -13,7 +13,7 @@ export class DeviceInfo {
         //// and `bleAddr` is the most likely to not be 0s on a real device
         //// since it is used for communication with the zepp app on your
         //// phone
-        return this.#device_info.bleAddr == "00:00:00:00:00:00";
+        return this.#device_info.bleAddr == '00:00:00:00:00:00';
     }
     has_speaker() {
         return this.#device_info.hasSpeaker;
