@@ -16,7 +16,7 @@ Page({
     build() {
         const draw = new Draw();
         draw.button(0.2, 0.4, 0.6, 0.2, "Start Work Day", () => {
-            // TODO: vibrate
+            // TODO: vibrate (?)
             replace({ url: "page/in-office/index.page" });
         });
         //     const ss = new ScreenScale();

@@ -6,6 +6,8 @@ import { localStorage } from "@zos/storage";
 let timer;
 Page({
     build() {
+        // TODO:
+        // const draw = new Draw();
         // localStorage.clear();
         localStorage.setItem("last-office-enter", Date.now());
         const ss = new ScreenScale();
