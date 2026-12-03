@@ -19,7 +19,7 @@ Page({
         timer = setInterval(
             () => {
                 const now = Date.now() // 1_000 = 1sec
-                label.setText(now)
+                label.set_text(now)
             },
             1_000,
         )

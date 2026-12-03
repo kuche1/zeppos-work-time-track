@@ -15,7 +15,7 @@ export class Label {
         })
     }
 
-    setText(text: string | number): void {
+    set_text(text: string | number): void {
         const text_cooked = text.toString()
 
         // this works with:
