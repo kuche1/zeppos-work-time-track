@@ -1,4 +1,4 @@
-import { getDeviceInfo } from "@zos/device";
+import { getDeviceInfo } from "@zos/device"
 
 // for some reason `@zeppos/device-types` does not declare these
 type GetDeviceInfoResultTyped = getDeviceInfo.Result & {
@@ -7,14 +7,14 @@ type GetDeviceInfoResultTyped = getDeviceInfo.Result & {
   // wifiAddr: string;
   hasSpeaker: boolean;
   // hasMic: boolean;
-};
+}
 
 export class DeviceInfo {
-  #device_info: GetDeviceInfoResultTyped;
+  #device_info: GetDeviceInfoResultTyped
   // specifying the type here is not really mandatory
 
   constructor() {
-    this.#device_info = getDeviceInfo() as GetDeviceInfoResultTyped;
+    this.#device_info = getDeviceInfo() as GetDeviceInfoResultTyped
   }
 
   running_on_simulator(): boolean {

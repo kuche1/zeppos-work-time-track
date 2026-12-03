@@ -1,13 +1,13 @@
-import { getDeviceInfo } from "@zos/device";
+import { getDeviceInfo } from "@zos/device"
 
 export class ScreenScale {
-  #device_width;
-  #device_height;
+  #device_width
+  #device_height
 
   constructor() {
-    const { width, height } = getDeviceInfo();
-    this.#device_width = width;
-    this.#device_height = height;
+    const { width, height } = getDeviceInfo()
+    this.#device_width = width
+    this.#device_height = height
 
     // for simplicity's sake, let's not pass this to the
     // constructor and assume it is true, we can revert

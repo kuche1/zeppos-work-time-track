@@ -4,8 +4,8 @@
 // import { KEY_EVENT_CLICK, KEY_SELECT, offKey, onKey } from "@zos/interaction";
 // import { log as Logger } from "@zos/utils";
 // import { KEY_BACK, KEY_HOME, KEY_UP, KEY_DOWN, KEY_SHORTCUT } from "@zos/interaction";
-import { replace } from "@zos/router";
-import { Draw } from "../../utils/draw";
+import { replace } from "@zos/router"
+import { Draw } from "../../utils/draw"
 
 // const logger = Logger.getLogger("before-work-day-start");
 
@@ -18,12 +18,12 @@ Page({
   },
 
   build() {
-    const draw = new Draw();
+    const draw = new Draw()
 
     draw.button(0.2, 0.4, 0.6, 0.2, "Start Work Day", () => {
       // TODO: vibrate (?)
-      replace({ url: "page/in-office/index.page" });
-    });
+      replace({ url: "page/in-office/index.page" })
+    })
 
     //     const ss = new ScreenScale();
     // 
@@ -68,4 +68,4 @@ Page({
   onDestroy() {
     // offKey();
   },
-});
+})
