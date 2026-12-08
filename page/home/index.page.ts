@@ -14,8 +14,7 @@ class TimeTracker {
         this.eat_min = -60 * 0.5
         this.total_min = -60 * 8.5
 
-        // TODO: the solution for this null will be a previous
-        // scene with a single "enter office" button
+        // TODO: we need a scene leading to this one with a single "enter office" button
         this.last_tick_ms = Date.now()
 
         //////////
@@ -30,7 +29,7 @@ class TimeTracker {
 
         const btn_enter_office = draw.button(0.05, 0.95, 0.35, 0.95, 'Enter Office', () => {
             this.enter_office()
-            btn_enter_office.hide() // TODO: these 2 need to be called from tt
+            btn_enter_office.hide()
             btn_exit_office.show()
         })
         btn_enter_office.hide()
