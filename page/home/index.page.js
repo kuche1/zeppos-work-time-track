@@ -13,7 +13,7 @@ class TimeTracker {
         this.total_min = -60 * 8.5;
         // TODO: the solution for this null will be a previous
         // scene with a single "enter office" button
-        this.last_tick_ms = null;
+        this.last_tick_ms = Date.now();
         //////////
         draw.label(0, 0.5, 0.15, 0.20, 'Work:', 'right');
         draw.label(0, 0.5, 0.20, 0.25, 'Eat:', 'right');
@@ -26,12 +26,13 @@ class TimeTracker {
             btn_enter_office.hide(); // TODO: these 2 need to be called from tt
             btn_exit_office.show();
         });
+        btn_enter_office.hide();
         const btn_exit_office = draw.button(0.05, 0.95, 0.35, 0.95, 'Exit Office', () => {
             this.exit_office();
             btn_enter_office.show();
             btn_exit_office.hide();
         });
-        btn_exit_office.hide();
+        // btn_exit_office.hide()
         this.draw();
     }
     draw() {
@@ -43,28 +44,18 @@ class TimeTracker {
         const now_ms = Date.now();
         const last_tick_ms = this.last_tick_ms;
         this.last_tick_ms = now_ms;
-        if (last_tick_ms === null) {
-            return null;
-        }
         const elapsed_ms = now_ms - last_tick_ms;
         const elapsed = elapsed_ms / 1_000 / 60;
         return elapsed;
     }
     enter_office() {
         const time_elapsed_min = this.dt_min();
-        if (time_elapsed_min === null) {
-            return;
-        }
         this.eat_min += time_elapsed_min;
         this.total_min += time_elapsed_min;
         this.draw();
     }
     exit_office() {
         const time_elapsed_min = this.dt_min();
-        if (time_elapsed_min === null) {
-            // TODO: signify the error somehow
-            return;
-        }
         this.work_min += time_elapsed_min;
         this.total_min += time_elapsed_min;
         this.draw();

@@ -7,7 +7,7 @@ class TimeTracker {
     work_min
     eat_min
     total_min
-    last_tick_ms: number | null
+    last_tick_ms
 
     constructor(draw: Draw) {
         this.work_min = -60 * 7.5
@@ -16,7 +16,7 @@ class TimeTracker {
 
         // TODO: the solution for this null will be a previous
         // scene with a single "enter office" button
-        this.last_tick_ms = null
+        this.last_tick_ms = Date.now()
 
         //////////
 
@@ -33,13 +33,14 @@ class TimeTracker {
             btn_enter_office.hide() // TODO: these 2 need to be called from tt
             btn_exit_office.show()
         })
+        btn_enter_office.hide()
 
         const btn_exit_office = draw.button(0.05, 0.95, 0.35, 0.95, 'Exit Office', () => {
             this.exit_office()
             btn_enter_office.show()
             btn_exit_office.hide()
         })
-        btn_exit_office.hide()
+        // btn_exit_office.hide()
 
         this.draw()
     }
@@ -50,15 +51,11 @@ class TimeTracker {
         this.lbl_total.set_text((this.total_min / 60).toFixed(4))
     }
 
-    dt_min(): number | null {
+    dt_min(): number {
         const now_ms = Date.now()
         const last_tick_ms = this.last_tick_ms
 
         this.last_tick_ms = now_ms
-
-        if (last_tick_ms === null) {
-            return null
-        }
 
         const elapsed_ms = now_ms - last_tick_ms
         const elapsed = elapsed_ms / 1_000 / 60
@@ -69,10 +66,6 @@ class TimeTracker {
     enter_office(): void {
         const time_elapsed_min = this.dt_min()
 
-        if (time_elapsed_min === null) {
-            return
-        }
-
         this.eat_min += time_elapsed_min
         this.total_min += time_elapsed_min
 
@@ -81,11 +74,6 @@ class TimeTracker {
 
     exit_office(): void {
         const time_elapsed_min = this.dt_min()
-
-        if (time_elapsed_min === null) {
-            // TODO: signify the error somehow
-            return
-        }
 
         this.work_min += time_elapsed_min
         this.total_min += time_elapsed_min
