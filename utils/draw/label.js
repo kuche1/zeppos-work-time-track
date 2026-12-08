@@ -2,13 +2,27 @@ import * as hmUI from '@zos/ui';
 import { px } from '@zos/utils';
 export class Label {
     #hm_ui_widget;
-    constructor(x, w, y, h, text) {
+    constructor(x, w, y, h, text, align_x) {
+        let ah;
+        switch (align_x) {
+            case 'center':
+                ah = hmUI.align.CENTER_H;
+                break;
+            case 'left':
+                ah = hmUI.align.LEFT;
+                break;
+            case 'right':
+                ah = hmUI.align.RIGHT;
+                break;
+            default:
+                ah = align_x;
+        }
         this.#hm_ui_widget = hmUI.createWidget(hmUI.widget.TEXT, {
             x: x, y: y, w: w, h: h,
             text: text,
             color: 0xffffff, // TODO: is this stylish enough?
             text_size: px(36),
-            align_h: hmUI.align.CENTER_H,
+            align_h: ah,
             align_v: hmUI.align.CENTER_V,
         });
     }
