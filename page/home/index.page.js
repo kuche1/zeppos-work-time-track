@@ -1,5 +1,6 @@
 import { Draw } from '../../utils/draw/draw';
 const LABELS_MEET_POINT_X = 0.5;
+const LABELS_SPACE_X = 0.01;
 class TimeTracker {
     lbl_work;
     lbl_eat;
@@ -20,9 +21,9 @@ class TimeTracker {
         draw.label(0, LABELS_MEET_POINT_X, 0.15, 0.20, 'Work:', 'right');
         draw.label(0, LABELS_MEET_POINT_X, 0.20, 0.25, 'Eat:', 'right');
         draw.label(0, LABELS_MEET_POINT_X, 0.25, 0.30, 'Total:', 'right');
-        this.lbl_work = draw.label(LABELS_MEET_POINT_X, 0.9, 0.15, 0.20, '', 'left');
-        this.lbl_eat = draw.label(LABELS_MEET_POINT_X, 0.9, 0.20, 0.25, '', 'left');
-        this.lbl_total = draw.label(LABELS_MEET_POINT_X, 0.9, 0.25, 0.30, '', 'left');
+        this.lbl_work = draw.label(LABELS_MEET_POINT_X + LABELS_SPACE_X, 0.9, 0.15, 0.20, '', 'left');
+        this.lbl_eat = draw.label(LABELS_MEET_POINT_X + LABELS_SPACE_X, 0.9, 0.20, 0.25, '', 'left');
+        this.lbl_total = draw.label(LABELS_MEET_POINT_X + LABELS_SPACE_X, 0.9, 0.25, 0.30, '', 'left');
         this.update_lbl_work();
         this.update_lbl_eat();
         this.update_lbl_total();
@@ -30,15 +31,21 @@ class TimeTracker {
             this.go_work();
             btn_go_work.hide();
             btn_go_eat.show();
+            btn_go_home.show();
         });
         btn_go_work.hide();
-        const btn_go_eat = draw.button(0.05, 0.95, 0.35, 0.95, 'Go Eat', () => {
+        const btn_go_eat = draw.button(0.05, 0.95, 0.35, 0.64, 'Go Eat', () => {
             this.go_eat();
             btn_go_work.show();
             btn_go_eat.hide();
+            btn_go_home.hide();
         });
-        // btn_exit_office.hide()
-        // TODO: btn_go_home
+        const btn_go_home = draw.button(0.05, 0.95, 0.66, 0.95, 'Go Home', () => {
+            this.go_home();
+            btn_go_work.hide();
+            btn_go_eat.hide();
+            btn_go_home.hide();
+        });
         this.tick();
     }
     dt_min() {
@@ -53,21 +60,25 @@ class TimeTracker {
         switch (this.state) {
             case 'work':
             case 'eat':
-                const time_elapsed_min = this.dt_min();
-                this.total_min += time_elapsed_min;
-                this.update_lbl_total();
-                switch (this.state) {
-                    case 'work':
-                        this.work_min += time_elapsed_min;
-                        this.update_lbl_work();
-                        break;
-                    case 'eat':
-                        this.eat_min += time_elapsed_min;
-                        this.update_lbl_eat();
-                        break;
-                    default:
-                        this.state;
+                {
+                    const time_elapsed_min = this.dt_min();
+                    this.total_min += time_elapsed_min;
+                    this.update_lbl_total();
+                    switch (this.state) {
+                        case 'work':
+                            this.work_min += time_elapsed_min;
+                            this.update_lbl_work();
+                            break;
+                        case 'eat':
+                            this.eat_min += time_elapsed_min;
+                            this.update_lbl_eat();
+                            break;
+                        default:
+                            this.state;
+                    }
                 }
+                ;
+                break;
             case 'home':
                 break;
             default:
@@ -84,7 +95,6 @@ class TimeTracker {
         this.tick();
         this.state = 'eat';
     }
-    // TODO: use this
     go_home() {
         this.tick();
         this.state = 'home';
