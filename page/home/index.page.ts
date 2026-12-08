@@ -34,6 +34,6 @@ Page({
 
         tt.draw(lbl_work, lbl_eat, lbl_total)
 
-        draw.button(0.05, 0.95, 0.35, 0.95, 'asdfgh', () => { })
+        draw.button(0.05, 0.95, 0.35, 0.95, 'Enter Office', () => { })
     },
 })
