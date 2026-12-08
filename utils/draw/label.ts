@@ -4,7 +4,13 @@ import { px } from '@zos/utils'
 export class Label {
     #hm_ui_widget
 
-    constructor(x: number, y: number, w: number, h: number, text: string) {
+    constructor(x_from: number, x_to: number, y_from: number, y_to: number, text: string) {
+        const x = x_from
+        const w = x_to - x_from
+
+        const y = y_from
+        const h = y_to - y_from
+
         this.#hm_ui_widget = hmUI.createWidget(hmUI.widget.TEXT, {
             x: x, y: y, w: w, h: h,
             text: text,
