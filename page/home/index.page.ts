@@ -87,12 +87,25 @@ class TimeTracker {
         this.in_office = false
     }
 
-
+    update_lbl_work() {
+        // TODO
+    }
 }
+
+let timer: number | undefined
 
 Page({
     build() {
         const draw = new Draw()
-        new TimeTracker(draw)
+
+        const tt = new TimeTracker(draw)
+
+        timer = setInterval(() => { tt.tick() }, 1_000)
+        // claude told me that in JS a funmction that has not yet returned
+        // cannot get interrupted by setInterval's callback
+    },
+
+    onDestroy() {
+        clearInterval(timer)
     },
 })

@@ -35,6 +35,7 @@ class TimeTracker {
         });
         // btn_exit_office.hide()
         this.tick();
+        // TODO: eat is empty on the first start
     }
     dt_min() {
         const now_ms = Date.now();
@@ -67,9 +68,14 @@ class TimeTracker {
         this.in_office = false;
     }
 }
+let timer;
 Page({
     build() {
         const draw = new Draw();
-        new TimeTracker(draw);
+        const tt = new TimeTracker(draw);
+        timer = setInterval(() => { tt.tick(); }, 1_000);
+    },
+    onDestroy() {
+        clearInterval(timer);
     },
 });
