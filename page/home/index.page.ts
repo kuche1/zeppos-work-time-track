@@ -37,23 +37,23 @@ class TimeTracker {
         this.update_lbl_eat()
         this.update_lbl_total()
 
-        const btn_enter_office = draw.button(0.05, 0.95, 0.35, 0.95, 'Enter Office', () => {
+        const btn_go_work = draw.button(0.05, 0.95, 0.35, 0.95, 'Go Work', () => {
             this.enter_office()
-            btn_enter_office.hide()
-            btn_exit_office.show()
+            btn_go_work.hide()
+            btn_go_eat.show()
         })
-        btn_enter_office.hide()
+        btn_go_work.hide()
 
-        const btn_exit_office = draw.button(0.05, 0.95, 0.35, 0.95, 'Exit Office', () => {
+        const btn_go_eat = draw.button(0.05, 0.95, 0.35, 0.95, 'Go Eat', () => {
             this.exit_office()
-            btn_enter_office.show()
-            btn_exit_office.hide()
+            btn_go_work.show()
+            btn_go_eat.hide()
         })
         // btn_exit_office.hide()
 
-        this.tick()
+        // TODO: btn_go_home
 
-        // TODO: eat is empty on the first start
+        this.tick()
     }
 
     dt_min(): number {
