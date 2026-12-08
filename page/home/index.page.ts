@@ -1,7 +1,7 @@
 import { Draw } from '../../utils/draw/draw'
 import { Label } from '../../utils/draw/label'
 
-const LABELS_MEET_POINT_X = 0.5
+const LABELS_MEET_POINT_X = 0.45
 const LABELS_SPACE_X = 0.01
 
 class TimeTracker {
