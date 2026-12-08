@@ -83,6 +83,8 @@ class TimeTracker {
         }
     }
 
+    ////////// state change
+
     // TODO: move the button hide show code here ?
     go_work(): void {
         this.tick()
@@ -93,6 +95,8 @@ class TimeTracker {
         this.tick()
         this.in_office = false
     }
+
+    ////////// update label
 
     update_lbl_work(): void {
         this.update_lbl(this.lbl_work, this.work_min)
