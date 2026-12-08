@@ -31,7 +31,7 @@ class TimeTracker {
         })
         btn_exit_office.hide()
 
-        /////
+        //////////
 
         this.work_min = -60 * 7.5
         this.eat_min = -60 * 0.5
