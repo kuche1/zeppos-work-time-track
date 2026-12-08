@@ -1,4 +1,5 @@
 import { Draw } from '../../utils/draw/draw'
+import { Label } from '../../utils/draw/label'
 
 class TimeTracker {
     lbl_work
@@ -92,37 +93,20 @@ class TimeTracker {
     }
 
     update_lbl_work(): void {
-        let sign = '+'
-
-        let time_min = this.work_min
-        if (time_min < 0) {
-            time_min *= -1
-            sign = '-'
-        }
-
-        const hours = Math.trunc(time_min / 60)
-        const minutes = (time_min - (hours * 60)).toFixed(4)
-        this.lbl_work.set_text(`${sign}${hours}:${minutes}`)
+        this.update_lbl(this.lbl_work, this.work_min)
     }
 
     update_lbl_eat(): void {
-        let sign = '+'
-
-        let time_min = this.eat_min
-        if (time_min < 0) {
-            time_min *= -1
-            sign = '-'
-        }
-
-        const hours = Math.trunc(time_min / 60)
-        const minutes = (time_min - (hours * 60)).toFixed(4)
-        this.lbl_eat.set_text(`${sign}${hours}:${minutes}`)
+        this.update_lbl(this.lbl_eat, this.eat_min)
     }
 
     update_lbl_total(): void {
+        this.update_lbl(this.lbl_total, this.total_min)
+    }
+
+    update_lbl(label: Label, time_min: number): void {
         let sign = '+'
 
-        let time_min = this.total_min
         if (time_min < 0) {
             time_min *= -1
             sign = '-'
@@ -130,7 +114,7 @@ class TimeTracker {
 
         const hours = Math.trunc(time_min / 60)
         const minutes = (time_min - (hours * 60)).toFixed(4)
-        this.lbl_total.set_text(`${sign}${hours}:${minutes}`)
+        label.set_text(`${sign}${hours}:${minutes}`)
     }
 }
 
