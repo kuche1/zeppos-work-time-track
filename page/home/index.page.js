@@ -2,14 +2,16 @@ import { Draw } from '../../utils/draw/draw';
 class TimeTracker {
     #work;
     #eat;
+    #total;
     constructor() {
         this.#work = 60 * 7.5;
-        this.#eat = 60 * 1;
+        this.#eat = 60 * 0.5;
+        this.#total = 60 * 8.5;
     }
     draw(lbl_work, lbl_eat, lbl_total) {
         lbl_work.set_text(this.#work);
         lbl_eat.set_text(this.#eat);
-        lbl_total.set_text(this.#work + this.#eat);
+        lbl_total.set_text(this.#total);
     }
 }
 Page({

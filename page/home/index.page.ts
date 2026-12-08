@@ -4,16 +4,18 @@ import { Label } from '../../utils/draw/label'
 class TimeTracker {
     #work
     #eat
+    #total
 
     constructor() {
         this.#work = 60 * 7.5
-        this.#eat = 60 * 1
+        this.#eat = 60 * 0.5
+        this.#total = 60 * 8.5
     }
 
     draw(lbl_work: Label, lbl_eat: Label, lbl_total: Label): void {
         lbl_work.set_text(this.#work)
         lbl_eat.set_text(this.#eat)
-        lbl_total.set_text(this.#work + this.#eat)
+        lbl_total.set_text(this.#total)
     }
 }
 
