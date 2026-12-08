@@ -4,6 +4,6 @@ Page({
     build() {
         const draw = new Draw()
 
-        draw.label(0, 1, 0, 0.2, 'test123')
+        draw.label(0.1, 0.9, 0.1, 0.4, 'test123')
     },
 })
