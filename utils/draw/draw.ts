@@ -27,6 +27,11 @@ export class Draw {
     }
 
     button(x_from: number, x_to: number, y_from: number, y_to: number, text: string, on_click: () => void): void {
+        x_from = this.#ss.x(x_from)
+        x_to = this.#ss.x(x_to)
+        y_from = this.#ss.y(y_from)
+        y_to = this.#ss.y(y_to)
+
         const x = x_from
         const w = x_to - x_from
         const y = y_from

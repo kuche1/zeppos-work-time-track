@@ -15,5 +15,7 @@ Page({
         lbl_work.set_text('12.34')
         lbl_eat.set_text('66.99')
         lbl_total.set_text(54.32)
+
+        draw.button(0.05, 0.95, 0.35, 0.95, 'asdfgh', () => { })
     },
 })
