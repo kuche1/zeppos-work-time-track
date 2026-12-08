@@ -12,4 +12,7 @@ export class Button {
             click_func: on_click,
         });
     }
+    hide() {
+        this.#hm_ui_widget.setProperty(hmUI.prop.VISIBLE, false);
+    }
 }

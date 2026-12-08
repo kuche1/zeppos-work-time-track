@@ -25,7 +25,7 @@ Page({
         const lbl_eat = draw.label(0.5, 1, 0.20, 0.25, '', 'left');
         const lbl_total = draw.label(0.5, 1, 0.25, 0.30, '', 'left');
         tt.draw(lbl_work, lbl_eat, lbl_total);
-        // TODO: assign and use
-        draw.button(0.05, 0.95, 0.35, 0.95, 'Enter Office', () => { });
+        const btn_enter_office = draw.button(0.05, 0.95, 0.35, 0.95, 'Enter Office', () => { btn_enter_office.hide(); });
+        // draw.button(0.05, 0.95, 0.35, 0.95, 'Exit Office', () => { })
     },
 });
