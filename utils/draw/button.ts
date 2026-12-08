@@ -18,4 +18,8 @@ export class Button {
     hide(): void {
         this.#hm_ui_widget.setProperty(hmUI.prop.VISIBLE, false)
     }
+
+    show(): void {
+        this.#hm_ui_widget.setProperty(hmUI.prop.VISIBLE, true)
+    }
 }

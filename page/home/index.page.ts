@@ -34,8 +34,15 @@ Page({
 
         tt.draw(lbl_work, lbl_eat, lbl_total)
 
-        const btn_enter_office = draw.button(0.05, 0.95, 0.35, 0.95, 'Enter Office', () => { btn_enter_office.hide() })
+        const btn_enter_office = draw.button(0.05, 0.95, 0.35, 0.95, 'Enter Office', () => {
+            btn_enter_office.hide()
+            btn_exit_office.show()
+        })
 
-        // draw.button(0.05, 0.95, 0.35, 0.95, 'Exit Office', () => { })
+        const btn_exit_office = draw.button(0.05, 0.95, 0.35, 0.95, 'Exit Office', () => {
+            btn_enter_office.show()
+            btn_exit_office.hide()
+        })
+        btn_exit_office.hide()
     },
 })
