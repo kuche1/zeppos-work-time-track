@@ -1,4 +1,5 @@
 import { Draw } from '../../utils/draw/draw';
+const LABELS_MEET_POINT_X = 0.5;
 class TimeTracker {
     lbl_work;
     lbl_eat;
@@ -16,12 +17,12 @@ class TimeTracker {
         this.last_tick_ms = Date.now();
         this.in_office = true;
         //////////
-        draw.label(0, 0.5, 0.15, 0.20, 'Work:', 'right');
-        draw.label(0, 0.5, 0.20, 0.25, 'Eat:', 'right');
-        draw.label(0, 0.5, 0.25, 0.30, 'Total:', 'right');
-        this.lbl_work = draw.label(0.5, 0.9, 0.15, 0.20, '', 'left');
-        this.lbl_eat = draw.label(0.5, 0.9, 0.20, 0.25, '', 'left');
-        this.lbl_total = draw.label(0.5, 0.9, 0.25, 0.30, '', 'left');
+        draw.label(0, LABELS_MEET_POINT_X, 0.15, 0.20, 'Work:', 'right');
+        draw.label(0, LABELS_MEET_POINT_X, 0.20, 0.25, 'Eat:', 'right');
+        draw.label(0, LABELS_MEET_POINT_X, 0.25, 0.30, 'Total:', 'right');
+        this.lbl_work = draw.label(LABELS_MEET_POINT_X, 0.9, 0.15, 0.20, '', 'left');
+        this.lbl_eat = draw.label(LABELS_MEET_POINT_X, 0.9, 0.20, 0.25, '', 'left');
+        this.lbl_total = draw.label(LABELS_MEET_POINT_X, 0.9, 0.25, 0.30, '', 'left');
         this.update_lbl_work();
         this.update_lbl_eat();
         this.update_lbl_total();
