@@ -23,6 +23,8 @@ class TimeTracker {
         this.lbl_eat = draw.label(0.5, 0.9, 0.20, 0.25, '', 'left');
         this.lbl_total = draw.label(0.5, 0.9, 0.25, 0.30, '', 'left');
         this.update_lbl_work();
+        this.update_lbl_eat();
+        this.update_lbl_total();
         const btn_enter_office = draw.button(0.05, 0.95, 0.35, 0.95, 'Enter Office', () => {
             this.enter_office();
             btn_enter_office.hide();
@@ -49,14 +51,14 @@ class TimeTracker {
     tick() {
         const time_elapsed_min = this.dt_min();
         this.total_min += time_elapsed_min;
-        this.lbl_total.set_text((this.total_min / 60).toFixed(4));
+        this.update_lbl_total();
         if (this.in_office) {
             this.work_min += time_elapsed_min;
             this.update_lbl_work();
         }
         else {
             this.eat_min += time_elapsed_min;
-            this.lbl_eat.set_text((this.eat_min / 60).toFixed(4));
+            this.update_lbl_eat();
         }
     }
     // TODO: move the button hide show code here ?
@@ -78,6 +80,28 @@ class TimeTracker {
         const hours = Math.trunc(time_min / 60);
         const minutes = (time_min - (hours * 60)).toFixed(4);
         this.lbl_work.set_text(`${sign}${hours}:${minutes}`);
+    }
+    update_lbl_eat() {
+        let sign = '+';
+        let time_min = this.eat_min;
+        if (time_min < 0) {
+            time_min *= -1;
+            sign = '-';
+        }
+        const hours = Math.trunc(time_min / 60);
+        const minutes = (time_min - (hours * 60)).toFixed(4);
+        this.lbl_eat.set_text(`${sign}${hours}:${minutes}`);
+    }
+    update_lbl_total() {
+        let sign = '+';
+        let time_min = this.total_min;
+        if (time_min < 0) {
+            time_min *= -1;
+            sign = '-';
+        }
+        const hours = Math.trunc(time_min / 60);
+        const minutes = (time_min - (hours * 60)).toFixed(4);
+        this.lbl_total.set_text(`${sign}${hours}:${minutes}`);
     }
 }
 let timer;
