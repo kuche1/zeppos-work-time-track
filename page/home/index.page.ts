@@ -6,8 +6,8 @@ class TimeTracker {
     #eat
 
     constructor() {
-        this.#work = 0
-        this.#eat = 0
+        this.#work = 60 * 7.5
+        this.#eat = 60 * 1
     }
 
     draw(lbl_work: Label, lbl_eat: Label, lbl_total: Label): void {

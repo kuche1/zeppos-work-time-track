@@ -3,8 +3,8 @@ class TimeTracker {
     #work;
     #eat;
     constructor() {
-        this.#work = 0;
-        this.#eat = 0;
+        this.#work = 60 * 7.5;
+        this.#eat = 60 * 1;
     }
     draw(lbl_work, lbl_eat, lbl_total) {
         lbl_work.set_text(this.#work);
