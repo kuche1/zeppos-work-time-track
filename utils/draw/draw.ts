@@ -12,27 +12,21 @@ export class Draw {
         this.#ss = new ScreenScale()
     }
 
-    label(x: number, y: number, w: number, h: number, text: string): Label {
-        x = this.#ss.x(x)
-        y = this.#ss.y(y)
-        w = this.#ss.x(w)
-        h = this.#ss.y(h)
-        return new Label(x, y, w, h, text)
-    }
+    labe?
 
-    button(x: number, y: number, w: number, h: number, text: string, on_click: () => void): void {
-        x = this.#ss.x(x)
-        y = this.#ss.y(y)
-        w = this.#ss.x(w)
-        h = this.#ss.y(h)
+    // button(x: number, y: number, w: number, h: number, text: string, on_click: () => void): void {
+    //     x = this.#ss.x(x)
+    //     y = this.#ss.y(y)
+    //     w = this.#ss.x(w)
+    //     h = this.#ss.y(h)
 
-        hmUI.createWidget(hmUI.widget.BUTTON, {
-            x: x, y: y, w: w, h: h,
-            normal_color: 0x333333, // TODO: make this more stylish
-            press_color: 0x666666,
-            text: text,
-            text_size: px(36),
-            click_func: on_click,
-        })
-    }
+    //     hmUI.createWidget(hmUI.widget.BUTTON, {
+    //         x: x, y: y, w: w, h: h,
+    //         normal_color: 0x333333, // TODO: make this more stylish
+    //         press_color: 0x666666,
+    //         text: text,
+    //         text_size: px(36),
+    //         click_func: on_click,
+    //     })
+    // }
 }
