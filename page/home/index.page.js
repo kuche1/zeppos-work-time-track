@@ -1,16 +1,28 @@
 import { Draw } from '../../utils/draw/draw';
+class TimeTracker {
+    #work;
+    #eat;
+    constructor() {
+        this.#work = 0;
+        this.#eat = 0;
+    }
+    draw(lbl_work, lbl_eat, lbl_total) {
+        lbl_work.set_text(this.#work);
+        lbl_eat.set_text(this.#eat);
+        lbl_total.set_text(this.#work + this.#eat);
+    }
+}
 Page({
     build() {
         const draw = new Draw();
+        const tt = new TimeTracker();
         draw.label(0, 0.5, 0.15, 0.20, 'Work:', 'right');
         draw.label(0, 0.5, 0.20, 0.25, 'Eat:', 'right');
         draw.label(0, 0.5, 0.25, 0.30, 'Total:', 'right');
         const lbl_work = draw.label(0.5, 1, 0.15, 0.20, '', 'left');
         const lbl_eat = draw.label(0.5, 1, 0.20, 0.25, '', 'left');
         const lbl_total = draw.label(0.5, 1, 0.25, 0.30, '', 'left');
-        lbl_work.set_text('12.34');
-        lbl_eat.set_text('66.99');
-        lbl_total.set_text(54.32);
+        tt.draw(lbl_work, lbl_eat, lbl_total);
         draw.button(0.05, 0.95, 0.35, 0.95, 'asdfgh', () => { });
     },
 });
