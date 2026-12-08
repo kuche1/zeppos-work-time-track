@@ -11,5 +11,6 @@ export default tseslint.config({
     "no-unexpected-multiline": "error",
     "@stylistic/quotes": ["error", "single", { avoidEscape: true }],
     "@typescript-eslint/explicit-function-return-type": "error",
+    "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
   },
 });

@@ -26,9 +26,11 @@ class TimeTracker {
         draw.label(0, 0.5, 0.20, 0.25, 'Eat:', 'right')
         draw.label(0, 0.5, 0.25, 0.30, 'Total:', 'right')
 
-        this.lbl_work = draw.label(0.5, 0.75, 0.15, 0.20, '', 'right')
-        this.lbl_eat = draw.label(0.5, 0.75, 0.20, 0.25, '', 'right')
-        this.lbl_total = draw.label(0.5, 0.75, 0.25, 0.30, '', 'right')
+        this.lbl_work = draw.label(0.5, 0.9, 0.15, 0.20, '', 'left')
+        this.lbl_eat = draw.label(0.5, 0.9, 0.20, 0.25, '', 'left')
+        this.lbl_total = draw.label(0.5, 0.9, 0.25, 0.30, '', 'left')
+
+        this.update_lbl_work()
 
         const btn_enter_office = draw.button(0.05, 0.95, 0.35, 0.95, 'Enter Office', () => {
             this.enter_office()
@@ -69,7 +71,7 @@ class TimeTracker {
 
         if (this.in_office) {
             this.work_min += time_elapsed_min
-            this.lbl_work.set_text((this.work_min / 60).toFixed(4))
+            this.update_lbl_work()
         } else {
             this.eat_min += time_elapsed_min
             this.lbl_eat.set_text((this.eat_min / 60).toFixed(4))
@@ -87,8 +89,18 @@ class TimeTracker {
         this.in_office = false
     }
 
-    update_lbl_work() {
-        // TODO
+    update_lbl_work(): void {
+        let sign = '+'
+
+        let time_min = this.work_min
+        if (time_min < 0) {
+            time_min *= -1
+            sign = '-'
+        }
+
+        const hours = Math.trunc(time_min / 60)
+        const minutes = (time_min - (hours * 60)).toFixed(4)
+        this.lbl_work.set_text(`${sign}${hours}:${minutes}`)
     }
 }
 
