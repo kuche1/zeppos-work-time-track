@@ -20,11 +20,10 @@ find $CODE -name '*.js' -delete
 
 echo 'vvv ========== Static Analysis 1/2 ========== vvv'
 
-# dependency:
-# [fedora] sudo dnf install tsc
-
 # check types, generate .js
 tsc
+# install with:
+# [fedora] sudo dnf install tsc
 
 #########################################
 
@@ -52,6 +51,8 @@ echo '^^^ ========== Done ========== ^^^'
 # this will automatically delete the old package from dist/
 
 zeus install --path . --target 'Amazfit Bip Max'
+# install with:
+# npm i -g --prefix ~/data/npm @zeppos/zeus-cli
 
 # this does not display the images properly on the simulator
 # zeus install --path dist/*.zab --target 'Amazfit Bip Max'

@@ -1,5 +1,11 @@
 # zeppos-work-time-track
 
+## Setup
+
+After cloning run:
+
+`npm install`
+
 ## Run in Simulator
 
 `./run.bash`
