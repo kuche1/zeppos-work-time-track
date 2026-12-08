@@ -52,6 +52,7 @@ class TimeTracker {
         }
 
         this.#eat_min += time_elapsed_min
+        this.#total_min += time_elapsed_min
 
         this.draw()
     }
@@ -65,6 +66,7 @@ class TimeTracker {
         }
 
         this.#work_min += time_elapsed_min
+        this.#total_min += time_elapsed_min
 
         this.draw()
     }

@@ -38,6 +38,7 @@ class TimeTracker {
             return;
         }
         this.#eat_min += time_elapsed_min;
+        this.#total_min += time_elapsed_min;
         this.draw();
     }
     exit_office() {
@@ -47,6 +48,7 @@ class TimeTracker {
             return;
         }
         this.#work_min += time_elapsed_min;
+        this.#total_min += time_elapsed_min;
         this.draw();
     }
 }
