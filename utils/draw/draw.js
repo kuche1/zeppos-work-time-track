@@ -1,8 +1,6 @@
-// Only some functions return the produced widget, this is intentional as to avoid bloat
 import { ScreenScale } from '../screen_scale';
-import * as hmUI from '@zos/ui';
-import { px } from '@zos/utils';
 import { Label } from './label';
+import { Button } from './button';
 export class Draw {
     #ss;
     constructor() {
@@ -28,13 +26,6 @@ export class Draw {
         const w = x_to - x_from;
         const y = y_from;
         const h = y_to - y_from;
-        hmUI.createWidget(hmUI.widget.BUTTON, {
-            x: x, y: y, w: w, h: h,
-            normal_color: 0x333333, // TODO: make this more stylish
-            press_color: 0x666666,
-            text: text,
-            text_size: px(36),
-            click_func: on_click,
-        });
+        return new Button(x, w, y, h, text, on_click);
     }
 }
