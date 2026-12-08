@@ -38,14 +38,14 @@ class TimeTracker {
         this.update_lbl_total()
 
         const btn_go_work = draw.button(0.05, 0.95, 0.35, 0.95, 'Go Work', () => {
-            this.enter_office()
+            this.go_work()
             btn_go_work.hide()
             btn_go_eat.show()
         })
         btn_go_work.hide()
 
         const btn_go_eat = draw.button(0.05, 0.95, 0.35, 0.95, 'Go Eat', () => {
-            this.exit_office()
+            this.go_eat()
             btn_go_work.show()
             btn_go_eat.hide()
         })
@@ -84,12 +84,12 @@ class TimeTracker {
     }
 
     // TODO: move the button hide show code here ?
-    enter_office(): void {
+    go_work(): void {
         this.tick()
         this.in_office = true
     }
 
-    exit_office(): void {
+    go_eat(): void {
         this.tick()
         this.in_office = false
     }
