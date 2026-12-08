@@ -1,25 +1,14 @@
-// import * as hmUI from "@zos/ui";
-// import { px } from "@zos/utils";
-// import { ScreenScale } from "../../utils/screen_scale";
-// import { KEY_EVENT_CLICK, KEY_SELECT, offKey, onKey } from "@zos/interaction";
-// import { log as Logger } from "@zos/utils";
-// import { KEY_BACK, KEY_HOME, KEY_UP, KEY_DOWN, KEY_SHORTCUT } from "@zos/interaction";
-import { replace } from '@zos/router';
-import { Draw } from '../../../utils/draw/draw';
 // const logger = Logger.getLogger("before-work-day-start");
 Page({
-    // state: {
-    //   text: 'heeeeloooooo'
-    // },
-    onInit() {
-    },
     build() {
-        const draw = new Draw();
-        draw.label(0.1, 0.1, 0.8, 0.1, 'Travelling to Office');
-        draw.button(0.1, 0.4, 0.8, 0.2, 'Start Work Day', () => {
-            // TODO: vibrate (?)
-            replace({ url: 'page/in-office/index.page' });
-        });
+        // const draw = new Draw()
+        //
+        // draw.label(0.1, 0.1, 0.8, 0.1, 'Travelling to Office')
+        //
+        // draw.button(0.1, 0.4, 0.8, 0.2, 'Start Work Day', () => {
+        //   // TODO: vibrate (?)
+        //   replace({ url: 'page/in-office/index.page' })
+        // })
         //     const ss = new ScreenScale();
         // 
         //     const button_w = ss.x(0.8);
@@ -62,3 +51,4 @@ Page({
         // offKey();
     },
 });
+export {};

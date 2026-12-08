@@ -2,7 +2,7 @@ import * as hmUI from '@zos/ui';
 import { px } from '@zos/utils';
 export class Label {
     #hm_ui_widget;
-    constructor(x, y, w, h, text) {
+    constructor(x, w, y, h, text) {
         this.#hm_ui_widget = hmUI.createWidget(hmUI.widget.TEXT, {
             x: x, y: y, w: w, h: h,
             text: text,

@@ -1,6 +1,7 @@
-import { replace } from '@zos/router';
+import { Draw } from '../../utils/draw/draw';
 Page({
     build() {
-        replace({ url: 'page/before-work-day-start/index.page' });
+        const draw = new Draw();
+        draw.label(0, 1, 0, 0.2, 'test123');
     },
 });

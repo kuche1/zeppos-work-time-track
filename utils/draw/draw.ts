@@ -12,17 +12,25 @@ export class Draw {
         this.#ss = new ScreenScale()
     }
 
-    // TODO: update calers
     label(x_from: number, x_to: number, y_from: number, y_to: number, text: string): Label {
-        return new Label(this.#ss.x(x_from), this.#ss.y(x_to), this.#ss.x(y_from), this.#ss.y(y_to), text)
+        x_from = this.#ss.x(x_from)
+        x_to = this.#ss.x(x_to)
+        y_from = this.#ss.y(y_from)
+        y_to = this.#ss.y(y_to)
+
+        const x = x_from
+        const w = x_to - x_from
+        const y = y_from
+        const h = y_to - y_from
+
+        return new Label(x, w, y, h, text)
     }
 
-    // TODO: make this take from and to
-    button(x: number, y: number, w: number, h: number, text: string, on_click: () => void): void {
-        x = this.#ss.x(x)
-        y = this.#ss.y(y)
-        w = this.#ss.x(w)
-        h = this.#ss.y(h)
+    button(x_from: number, x_to: number, y_from: number, y_to: number, text: string, on_click: () => void): void {
+        const x = x_from
+        const w = x_to - x_from
+        const y = y_from
+        const h = y_to - y_from
 
         hmUI.createWidget(hmUI.widget.BUTTON, {
             x: x, y: y, w: w, h: h,
