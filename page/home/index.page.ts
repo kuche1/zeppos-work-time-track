@@ -10,6 +10,16 @@ class TimeTracker {
     last_tick_ms: number | null
 
     constructor(draw: Draw) {
+        this.work_min = -60 * 7.5
+        this.eat_min = -60 * 0.5
+        this.total_min = -60 * 8.5
+
+        // TODO: the solution for this null will be a previous
+        // scene with a single "enter office" button
+        this.last_tick_ms = null
+
+        //////////
+
         draw.label(0, 0.5, 0.15, 0.20, 'Work:', 'right')
         draw.label(0, 0.5, 0.20, 0.25, 'Eat:', 'right')
         draw.label(0, 0.5, 0.25, 0.30, 'Total:', 'right')
@@ -31,15 +41,7 @@ class TimeTracker {
         })
         btn_exit_office.hide()
 
-        //////////
-
-        this.work_min = -60 * 7.5
-        this.eat_min = -60 * 0.5
-        this.total_min = -60 * 8.5
-
-        // TODO: the solution for this null will be a previous
-        // scene with a single "enter office" button
-        this.last_tick_ms = null
+        this.draw()
     }
 
     draw(): void {
@@ -95,7 +97,6 @@ class TimeTracker {
 Page({
     build() {
         const draw = new Draw()
-        const tt = new TimeTracker(draw)
-        tt.draw()
+        new TimeTracker(draw)
     },
 })
