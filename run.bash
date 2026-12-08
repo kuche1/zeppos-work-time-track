@@ -28,6 +28,9 @@ tsc
 echo 'vvv ========== Static Analysis 2/2 ========== vvv'
 
 # dependency:
+# [fedora] sudo dnf install tsc
+
+# dependency:
 # npm i -D eslint typescript-eslint typescript
 ## actually, i think this is for the .lock (as to speak) file
 
