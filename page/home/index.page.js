@@ -9,9 +9,9 @@ class TimeTracker {
         this.#total = 60 * 8.5;
     }
     draw(lbl_work, lbl_eat, lbl_total) {
-        lbl_work.set_text(this.#work);
-        lbl_eat.set_text(this.#eat);
-        lbl_total.set_text(this.#total);
+        lbl_work.set_text((this.#work / 60).toFixed(2));
+        lbl_eat.set_text((this.#eat).toFixed(2));
+        lbl_total.set_text((this.#total).toFixed(2));
     }
 }
 Page({

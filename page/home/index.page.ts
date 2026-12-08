@@ -13,9 +13,9 @@ class TimeTracker {
     }
 
     draw(lbl_work: Label, lbl_eat: Label, lbl_total: Label): void {
-        lbl_work.set_text(this.#work)
-        lbl_eat.set_text(this.#eat)
-        lbl_total.set_text(this.#total)
+        lbl_work.set_text((this.#work / 60).toFixed(2))
+        lbl_eat.set_text((this.#eat).toFixed(2))
+        lbl_total.set_text((this.#total).toFixed(2))
     }
 }
 
