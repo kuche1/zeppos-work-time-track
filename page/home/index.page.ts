@@ -7,15 +7,15 @@ class TimeTracker {
     #total
 
     constructor() {
-        this.#work = 60 * 7.5
-        this.#eat = 60 * 0.5
-        this.#total = 60 * 8.5
+        this.#work = -60 * 7.5
+        this.#eat = -60 * 0.5
+        this.#total = -60 * 8.5
     }
 
     draw(lbl_work: Label, lbl_eat: Label, lbl_total: Label): void {
         lbl_work.set_text((this.#work / 60).toFixed(2))
-        lbl_eat.set_text((this.#eat).toFixed(2))
-        lbl_total.set_text((this.#total).toFixed(2))
+        lbl_eat.set_text((this.#eat / 60).toFixed(2))
+        lbl_total.set_text((this.#total / 60).toFixed(2))
     }
 }
 
@@ -28,9 +28,9 @@ Page({
         draw.label(0, 0.5, 0.20, 0.25, 'Eat:', 'right')
         draw.label(0, 0.5, 0.25, 0.30, 'Total:', 'right')
 
-        const lbl_work = draw.label(0.5, 1, 0.15, 0.20, '', 'left')
-        const lbl_eat = draw.label(0.5, 1, 0.20, 0.25, '', 'left')
-        const lbl_total = draw.label(0.5, 1, 0.25, 0.30, '', 'left')
+        const lbl_work = draw.label(0.5, 0.7, 0.15, 0.20, '', 'right')
+        const lbl_eat = draw.label(0.5, 0.7, 0.20, 0.25, '', 'right')
+        const lbl_total = draw.label(0.5, 0.7, 0.25, 0.30, '', 'right')
 
         tt.draw(lbl_work, lbl_eat, lbl_total)
 
