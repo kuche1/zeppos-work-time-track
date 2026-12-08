@@ -8,6 +8,7 @@ class TimeTracker {
     eat_min
     total_min
     last_tick_ms
+    in_office
 
     constructor(draw: Draw) {
         this.work_min = -60 * 7.5
@@ -16,6 +17,8 @@ class TimeTracker {
 
         // TODO: we need a scene leading to this one with a single "enter office" button
         this.last_tick_ms = Date.now()
+
+        this.in_office = true
 
         //////////
 
@@ -41,13 +44,9 @@ class TimeTracker {
         })
         // btn_exit_office.hide()
 
-        this.draw()
-    }
+        this.tick()
 
-    draw(): void {
-        this.lbl_work.set_text((this.work_min / 60).toFixed(4))
-        this.lbl_eat.set_text((this.eat_min / 60).toFixed(4))
-        this.lbl_total.set_text((this.total_min / 60).toFixed(4))
+        // TODO: eat is empty on the first start
     }
 
     dt_min(): number {
@@ -62,23 +61,33 @@ class TimeTracker {
         return elapsed
     }
 
-    enter_office(): void {
+    tick(): void {
         const time_elapsed_min = this.dt_min()
 
-        this.eat_min += time_elapsed_min
         this.total_min += time_elapsed_min
+        this.lbl_total.set_text((this.total_min / 60).toFixed(4))
 
-        this.draw()
+        if (this.in_office) {
+            this.work_min += time_elapsed_min
+            this.lbl_work.set_text((this.work_min / 60).toFixed(4))
+        } else {
+            this.eat_min += time_elapsed_min
+            this.lbl_eat.set_text((this.eat_min / 60).toFixed(4))
+        }
+    }
+
+    // TODO: move the button hide show code here ?
+    enter_office(): void {
+        this.tick()
+        this.in_office = true
     }
 
     exit_office(): void {
-        const time_elapsed_min = this.dt_min()
-
-        this.work_min += time_elapsed_min
-        this.total_min += time_elapsed_min
-
-        this.draw()
+        this.tick()
+        this.in_office = false
     }
+
+
 }
 
 Page({

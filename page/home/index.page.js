@@ -7,13 +7,14 @@ class TimeTracker {
     eat_min;
     total_min;
     last_tick_ms;
+    in_office;
     constructor(draw) {
         this.work_min = -60 * 7.5;
         this.eat_min = -60 * 0.5;
         this.total_min = -60 * 8.5;
-        // TODO: the solution for this null will be a previous
-        // scene with a single "enter office" button
+        // TODO: we need a scene leading to this one with a single "enter office" button
         this.last_tick_ms = Date.now();
+        this.in_office = true;
         //////////
         draw.label(0, 0.5, 0.15, 0.20, 'Work:', 'right');
         draw.label(0, 0.5, 0.20, 0.25, 'Eat:', 'right');
@@ -23,7 +24,7 @@ class TimeTracker {
         this.lbl_total = draw.label(0.5, 0.75, 0.25, 0.30, '', 'right');
         const btn_enter_office = draw.button(0.05, 0.95, 0.35, 0.95, 'Enter Office', () => {
             this.enter_office();
-            btn_enter_office.hide(); // TODO: these 2 need to be called from tt
+            btn_enter_office.hide();
             btn_exit_office.show();
         });
         btn_enter_office.hide();
@@ -33,12 +34,7 @@ class TimeTracker {
             btn_exit_office.hide();
         });
         // btn_exit_office.hide()
-        this.draw();
-    }
-    draw() {
-        this.lbl_work.set_text((this.work_min / 60).toFixed(4));
-        this.lbl_eat.set_text((this.eat_min / 60).toFixed(4));
-        this.lbl_total.set_text((this.total_min / 60).toFixed(4));
+        this.tick();
     }
     dt_min() {
         const now_ms = Date.now();
@@ -48,17 +44,27 @@ class TimeTracker {
         const elapsed = elapsed_ms / 1_000 / 60;
         return elapsed;
     }
-    enter_office() {
+    tick() {
         const time_elapsed_min = this.dt_min();
-        this.eat_min += time_elapsed_min;
         this.total_min += time_elapsed_min;
-        this.draw();
+        this.lbl_total.set_text((this.total_min / 60).toFixed(4));
+        if (this.in_office) {
+            this.work_min += time_elapsed_min;
+            this.lbl_work.set_text((this.work_min / 60).toFixed(4));
+        }
+        else {
+            this.eat_min += time_elapsed_min;
+            this.lbl_eat.set_text((this.eat_min / 60).toFixed(4));
+        }
+    }
+    // TODO: move the button hide show code here ?
+    enter_office() {
+        this.tick();
+        this.in_office = true;
     }
     exit_office() {
-        const time_elapsed_min = this.dt_min();
-        this.work_min += time_elapsed_min;
-        this.total_min += time_elapsed_min;
-        this.draw();
+        this.tick();
+        this.in_office = false;
     }
 }
 Page({
