@@ -8,14 +8,14 @@ class TimeTracker {
     eat_min;
     total_min;
     last_tick_ms;
-    in_office;
+    state;
     constructor(draw) {
         this.work_min = -60 * 7.5;
         this.eat_min = -60 * 0.5;
         this.total_min = -60 * 8.5;
         // TODO: we need a scene leading to this one with a single "enter office" button
         this.last_tick_ms = Date.now();
-        this.in_office = true;
+        this.state = 'work';
         //////////
         draw.label(0, LABELS_MEET_POINT_X, 0.15, 0.20, 'Work:', 'right');
         draw.label(0, LABELS_MEET_POINT_X, 0.20, 0.25, 'Eat:', 'right');
@@ -27,13 +27,13 @@ class TimeTracker {
         this.update_lbl_eat();
         this.update_lbl_total();
         const btn_go_work = draw.button(0.05, 0.95, 0.35, 0.95, 'Go Work', () => {
-            this.enter_office();
+            this.go_work();
             btn_go_work.hide();
             btn_go_eat.show();
         });
         btn_go_work.hide();
         const btn_go_eat = draw.button(0.05, 0.95, 0.35, 0.95, 'Go Eat', () => {
-            this.exit_office();
+            this.go_eat();
             btn_go_work.show();
             btn_go_eat.hide();
         });
@@ -50,27 +50,46 @@ class TimeTracker {
         return elapsed;
     }
     tick() {
-        const time_elapsed_min = this.dt_min();
-        this.total_min += time_elapsed_min;
-        this.update_lbl_total();
-        if (this.in_office) {
-            this.work_min += time_elapsed_min;
-            this.update_lbl_work();
-        }
-        else {
-            this.eat_min += time_elapsed_min;
-            this.update_lbl_eat();
+        switch (this.state) {
+            case 'work':
+            case 'eat':
+                const time_elapsed_min = this.dt_min();
+                this.total_min += time_elapsed_min;
+                this.update_lbl_total();
+                switch (this.state) {
+                    case 'work':
+                        this.work_min += time_elapsed_min;
+                        this.update_lbl_work();
+                        break;
+                    case 'eat':
+                        this.eat_min += time_elapsed_min;
+                        this.update_lbl_eat();
+                        break;
+                    default:
+                        this.state;
+                }
+            case 'home':
+                break;
+            default:
+                this.state;
         }
     }
+    ////////// state change
     // TODO: move the button hide show code here ?
-    enter_office() {
+    go_work() {
         this.tick();
-        this.in_office = true;
+        this.state = 'work';
     }
-    exit_office() {
+    go_eat() {
         this.tick();
-        this.in_office = false;
+        this.state = 'eat';
     }
+    // TODO: use this
+    go_home() {
+        this.tick();
+        this.state = 'home';
+    }
+    ////////// update label
     update_lbl_work() {
         this.update_lbl(this.lbl_work, this.work_min);
     }

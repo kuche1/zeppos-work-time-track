@@ -18,7 +18,7 @@ export class Label {
                 ah = hmUI.align.RIGHT
                 break
             default:
-                ah = align_x satisfies never
+                align_x satisfies never
         }
 
         this.#hm_ui_widget = hmUI.createWidget(hmUI.widget.TEXT, {

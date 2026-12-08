@@ -11,7 +11,7 @@ class TimeTracker {
     eat_min
     total_min
     last_tick_ms
-    in_office
+    state: 'work' | 'eat' | 'home'
 
     constructor(draw: Draw) {
         this.work_min = -60 * 7.5
@@ -21,7 +21,7 @@ class TimeTracker {
         // TODO: we need a scene leading to this one with a single "enter office" button
         this.last_tick_ms = Date.now()
 
-        this.in_office = true
+        this.state = 'work'
 
         //////////
 
@@ -69,17 +69,33 @@ class TimeTracker {
     }
 
     tick(): void {
-        const time_elapsed_min = this.dt_min()
+        switch (this.state) {
+            case 'work':
+            case 'eat': {
+                const time_elapsed_min = this.dt_min()
 
-        this.total_min += time_elapsed_min
-        this.update_lbl_total()
+                this.total_min += time_elapsed_min
+                this.update_lbl_total()
 
-        if (this.in_office) {
-            this.work_min += time_elapsed_min
-            this.update_lbl_work()
-        } else {
-            this.eat_min += time_elapsed_min
-            this.update_lbl_eat()
+                switch (this.state) {
+                    case 'work':
+                        this.work_min += time_elapsed_min
+                        this.update_lbl_work()
+                        break
+                    case 'eat':
+                        this.eat_min += time_elapsed_min
+                        this.update_lbl_eat()
+                        break
+                    default:
+                        this.state satisfies never
+                }
+            }; break
+
+            case 'home':
+                break
+
+            default:
+                this.state satisfies never
         }
     }
 
@@ -88,12 +104,18 @@ class TimeTracker {
     // TODO: move the button hide show code here ?
     go_work(): void {
         this.tick()
-        this.in_office = true
+        this.state = 'work'
     }
 
     go_eat(): void {
         this.tick()
-        this.in_office = false
+        this.state = 'eat'
+    }
+
+    // TODO: use this
+    go_home(): void {
+        this.tick()
+        this.state = 'home'
     }
 
     ////////// update label
