@@ -7,10 +7,14 @@ const LABELS_MEET_POINT_X = 0.45
 const LABELS_SPACE_X = 0.01
 
 export class TimeTracker {
+    #state: State
     #lbl_work
     #lbl_eat
     #lbl_total
-    #state: State
+    #btn_go_work
+    #btn_go_eat
+    #btn_go_home
+    #btn_reset_data
 
     constructor(draw: Draw) {
         ////////// load state
@@ -33,37 +37,19 @@ export class TimeTracker {
 
         ////////// draw state-dependent widgets
 
-        const btn_go_work = draw.button(0.05, 0.95, 0.35, 0.95, 'Go Work', () => {
-            this.#go_work()
-            btn_go_work.hide()
-            btn_go_eat.show()
-            btn_go_home.show()
-            btn_reset_data.hide()
-        })
-        btn_go_work.hide()
+        this.#btn_go_work = draw.button(0.05, 0.95, 0.35, 0.95, 'Go Work', () => { this.#go_work() })
+        this.#btn_go_work.hide()
 
-        const btn_go_eat = draw.button(0.05, 0.95, 0.35, 0.64, 'Go Eat', () => {
-            this.#go_eat()
-            btn_go_work.show()
-            btn_go_eat.hide()
-            btn_go_home.hide()
-            btn_reset_data.hide()
-        })
+        this.#btn_go_eat = draw.button(0.05, 0.95, 0.35, 0.64, 'Go Eat', () => { this.#go_eat() })
 
-        const btn_go_home = draw.button(0.05, 0.95, 0.66, 0.95, 'Go Home', () => {
-            this.#go_home()
-            btn_go_work.hide()
-            btn_go_eat.hide()
-            btn_go_home.hide()
-            btn_reset_data.show()
-        })
+        this.#btn_go_home = draw.button(0.05, 0.95, 0.66, 0.95, 'Go Home', () => { this.#go_home() })
 
-        const btn_reset_data = draw.button(0.05, 0.95, 0.35, 0.95, 'Reset Data and Exit', () => {
+        this.#btn_reset_data = draw.button(0.05, 0.95, 0.35, 0.95, 'Reset Data and Exit', () => {
             // TODO: maybe make 1 more fnc - this.#reset_data or maybe this.#go_exit
             // and call it here
             exit()
         })
-        btn_reset_data.hide()
+        this.#btn_reset_data.hide()
 
         //////////
 
@@ -123,18 +109,33 @@ export class TimeTracker {
         this.tick()
         this.#state.state = 'work'
         this.#state.save_to_persistent_storage()
+
+        this.#btn_go_work.hide()
+        this.#btn_go_eat.show()
+        this.#btn_go_home.show()
+        this.#btn_reset_data.hide()
     }
 
     #go_eat(): void {
         this.tick()
         this.#state.state = 'eat'
         this.#state.save_to_persistent_storage()
+
+        this.#btn_go_work.show()
+        this.#btn_go_eat.hide()
+        this.#btn_go_home.hide()
+        this.#btn_reset_data.hide()
     }
 
     #go_home(): void {
         this.tick()
         this.#state.state = 'home'
         this.#state.save_to_persistent_storage()
+
+        this.#btn_go_work.hide()
+        this.#btn_go_eat.hide()
+        this.#btn_go_home.hide()
+        this.#btn_reset_data.show()
     }
 
     ////////// update label
