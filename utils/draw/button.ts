@@ -18,7 +18,7 @@ export class Button {
             text_size: px(36),
         })
 
-        // ai-generated code
+        // ai-generated code // TODO: rewrite?
         {
             // `on_click` is executed only if the button is held for `HOLD_MS`
 
