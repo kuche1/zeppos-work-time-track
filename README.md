@@ -4,15 +4,21 @@
 
 After cloning run:
 
-`npm install`
+```
+npm install
+```
 
 ## Run in Simulator
 
-`./run.bash`
+```
+./run.bash
+```
 
 ## Upload to Watch
 
-`zeus preview --target 'Amazfit Bip Max'`
+```
+zeus preview --target 'Amazfit Bip Max'
+```
 
 ## Reference
 
