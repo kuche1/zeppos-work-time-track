@@ -1,18 +1,51 @@
 import * as hmUI from '@zos/ui';
 import { px } from '@zos/utils';
+const HOLD_MS = 2_500;
 export class Button {
     #hm_ui_widget;
+    #ai_hold_timer;
+    #ai_progress_timer;
     constructor(x, w, y, h, text, on_click) {
-        // TODO: make it so that `on_click` is executed if the button is being held
-        // also, why not make it vibrate as well
+        // TODO: why not make it vibrate as well
         this.#hm_ui_widget = hmUI.createWidget(hmUI.widget.BUTTON, {
             x: x, y: y, w: w, h: h,
             normal_color: 0x333333, // TODO: make this more stylish
             press_color: 0x666666,
             text: text,
             text_size: px(36),
-            click_func: on_click,
         });
+        // ai-generated code
+        {
+            // `on_click` is executed only if the button is held for `HOLD_MS`
+            const set_text = (t) => {
+                this.#hm_ui_widget.setProperty(hmUI.prop.TEXT, t);
+            };
+            const cancel = () => {
+                if (this.#ai_hold_timer !== undefined)
+                    clearTimeout(this.#ai_hold_timer);
+                if (this.#ai_progress_timer !== undefined)
+                    clearInterval(this.#ai_progress_timer);
+                this.#ai_hold_timer = undefined;
+                this.#ai_progress_timer = undefined;
+                set_text(text);
+            };
+            this.#hm_ui_widget.addEventListener(hmUI.event.CLICK_DOWN, () => {
+                cancel();
+                // show the remaining hold time on the button
+                const start_ms = Date.now();
+                set_text(`${text} (${(HOLD_MS / 1_000).toFixed(1)})`);
+                this.#ai_progress_timer = setInterval(() => {
+                    const remaining_s = Math.max(0, HOLD_MS - (Date.now() - start_ms)) / 1_000;
+                    set_text(`${text} (${remaining_s.toFixed(1)})`);
+                }, 100);
+                this.#ai_hold_timer = setTimeout(() => {
+                    cancel();
+                    on_click();
+                }, HOLD_MS);
+            });
+            this.#hm_ui_widget.addEventListener(hmUI.event.CLICK_UP, cancel);
+            this.#hm_ui_widget.addEventListener(hmUI.event.MOVE_OUT, cancel);
+        }
     }
     hide() {
         this.#hm_ui_widget.setProperty(hmUI.prop.VISIBLE, false);
