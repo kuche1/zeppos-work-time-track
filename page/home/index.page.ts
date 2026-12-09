@@ -1,5 +1,6 @@
 import { Draw } from '../../utils/draw/draw'
 import { Label } from '../../utils/draw/label'
+import { exit } from '@zos/router'
 
 const LABELS_MEET_POINT_X = 0.45
 const LABELS_SPACE_X = 0.01
@@ -43,6 +44,7 @@ class TimeTracker {
             btn_go_work.hide()
             btn_go_eat.show()
             btn_go_home.show()
+            btn_reset_data.hide()
         })
         btn_go_work.hide()
 
@@ -51,6 +53,7 @@ class TimeTracker {
             btn_go_work.show()
             btn_go_eat.hide()
             btn_go_home.hide()
+            btn_reset_data.hide()
         })
 
         const btn_go_home = draw.button(0.05, 0.95, 0.66, 0.95, 'Go Home', () => {
@@ -58,7 +61,13 @@ class TimeTracker {
             btn_go_work.hide()
             btn_go_eat.hide()
             btn_go_home.hide()
+            btn_reset_data.show()
         })
+
+        const btn_reset_data = draw.button(0.05, 0.95, 0.35, 0.95, 'Reset Data and Exit', () => {
+            exit()
+        })
+        btn_reset_data.hide()
 
         this.tick()
     }
