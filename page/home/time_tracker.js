@@ -1,8 +1,8 @@
 import { exit } from '@zos/router';
+import { localStorage } from '@zos/storage';
 const LABELS_MEET_POINT_X = 0.45;
 const LABELS_SPACE_X = 0.01;
 export class TimeTracker {
-    // TODO: make all that shit (and the functions too) private
     #lbl_work;
     #lbl_eat;
     #lbl_total;
@@ -48,6 +48,8 @@ export class TimeTracker {
             btn_reset_data.show();
         });
         const btn_reset_data = draw.button(0.05, 0.95, 0.35, 0.95, 'Reset Data and Exit', () => {
+            // TODO: maybe make 1 more fnc - this.#reset_data or maybe this.#go_exit
+            // and call it here
             exit();
         });
         btn_reset_data.hide();
@@ -90,19 +92,32 @@ export class TimeTracker {
                 this.#state.state;
         }
     }
+    // TODO: maybe call this in on_destroy, just in case
+    // TODO: use the A,B saves, in case setItem is not atomic
+    // TODO: implement load
+    // TODO: clear the storage when exiting
+    // TODO: should this be a method of the state?
+    // TODO: test that this actually works
+    #save_to_persistent_storage() {
+        localStorage.setItem('time_tracker_state', JSON.stringify(this.#state));
+    }
     ////////// state change
+    // TODO: should all these be moved to `State` ?
     // TODO: move the button hide show code here ?
     #go_work() {
         this.tick();
         this.#state.state = 'work';
+        this.#save_to_persistent_storage();
     }
     #go_eat() {
         this.tick();
         this.#state.state = 'eat';
+        this.#save_to_persistent_storage();
     }
     #go_home() {
         this.tick();
         this.#state.state = 'home';
+        this.#save_to_persistent_storage();
     }
     ////////// update label
     #update_lbl_work() {
