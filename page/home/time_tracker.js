@@ -1,5 +1,6 @@
 import { exit } from '@zos/router';
 import { localStorage } from '@zos/storage';
+import { State } from './state';
 const LABELS_MEET_POINT_X = 0.45;
 const LABELS_SPACE_X = 0.01;
 export class TimeTracker {
@@ -8,13 +9,7 @@ export class TimeTracker {
     #lbl_total;
     #state;
     constructor(draw) {
-        this.#state = {
-            work_min: -60 * 7.5,
-            eat_min: -60 * 0.5,
-            total_min: -60 * 8.5,
-            last_tick_ms: Date.now(), // TODO: we need a scene leading to this one with a single "enter office" button
-            state: 'work',
-        };
+        this.#state = State.new_clean();
         //////////
         draw.label(0, LABELS_MEET_POINT_X, 0.15, 0.20, 'Work:', 'right');
         draw.label(0, LABELS_MEET_POINT_X, 0.20, 0.25, 'Eat:', 'right');

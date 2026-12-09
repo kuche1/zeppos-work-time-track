@@ -14,13 +14,7 @@ export class TimeTracker {
     #state: State
 
     constructor(draw: Draw) {
-        this.#state = {
-            work_min: -60 * 7.5,
-            eat_min: -60 * 0.5,
-            total_min: -60 * 8.5,
-            last_tick_ms: Date.now(), // TODO: we need a scene leading to this one with a single "enter office" button
-            state: 'work',
-        }
+        this.#state = State.new_clean()
 
         //////////
 
