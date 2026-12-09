@@ -1,4 +1,5 @@
 import { localStorage } from '@zos/storage';
+const KEY_NAME = 'state';
 export class State {
     work_min;
     eat_min;
@@ -24,26 +25,24 @@ export class State {
         });
     }
     static new() {
-        return this.#new_clean();
-        // TODO: unfinished
-        // const raw = localStorage.getItem('time_tracker_state', undefined) as string | undefined
-        // if (raw === undefined) {
-        //     // TODO: signify that this is not from persistent storage
-        //     // actually, now that i think about it, `tick` should probable be here
-        //     // since we would not have to worry about `last_tick_ms` being initialised on startup
-        //     // BUT there is still the `tick` timeout in main, so maybe we should add `redraw` and leave
-        //     // `tick` be a separate thing
-        //     return this.#new_clean()
-        // }
-        // // TODO: maybe add a check that makes sure that the loaded thing really is `State`
-        // return JSON.parse(raw) as State
+        const raw = localStorage.getItem(KEY_NAME, undefined);
+        if (raw === undefined) {
+            // TODO: signify that this is not from persistent storage
+            // actually, now that i think about it, `tick` should probable be here
+            // since we would not have to worry about `last_tick_ms` being initialised on startup
+            // BUT there is still the `tick` timeout in main, so maybe we should add `redraw` and leave
+            // `tick` be a separate thing
+            return this.#new_clean();
+        }
+        const parsed = JSON.parse(raw);
+        // TODO: maybe add a check that makes sure that the loaded thing really is `State`
+        return new State(parsed);
     }
     // TODO: use the A,B saves, in case setItem is not atomic
-    // TODO: clear the storage when exiting
     // TODO: maybe call this in on_destroy, just in case
     // TODO: test that this actually works
     save_to_persistent_storage() {
-        localStorage.setItem('state', JSON.stringify(this));
+        localStorage.setItem(KEY_NAME, JSON.stringify(this));
     }
     clear_persistent_storage() {
         localStorage.clear();
