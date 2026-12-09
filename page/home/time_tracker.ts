@@ -1,6 +1,7 @@
 import { Draw } from '../../utils/draw/draw'
 import { Label } from '../../utils/draw/label'
 import { exit } from '@zos/router'
+import { State } from './state'
 
 const LABELS_MEET_POINT_X = 0.45
 const LABELS_SPACE_X = 0.01
@@ -10,21 +11,16 @@ export class TimeTracker {
     lbl_work
     lbl_eat
     lbl_total
-    work_min
-    eat_min
-    total_min
-    last_tick_ms
-    state: 'work' | 'eat' | 'home'
+    state: State
 
     constructor(draw: Draw) {
-        this.work_min = -60 * 7.5
-        this.eat_min = -60 * 0.5
-        this.total_min = -60 * 8.5
-
-        // TODO: we need a scene leading to this one with a single "enter office" button
-        this.last_tick_ms = Date.now()
-
-        this.state = 'work'
+        this.state = {
+            work_min: -60 * 7.5,
+            eat_min: -60 * 0.5,
+            total_min: -60 * 8.5,
+            last_tick_ms: Date.now(), // TODO: we need a scene leading to this one with a single "enter office" button
+            state: 'work',
+        }
 
         //////////
 
@@ -75,9 +71,9 @@ export class TimeTracker {
 
     dt_min(): number {
         const now_ms = Date.now()
-        const last_tick_ms = this.last_tick_ms
+        const last_tick_ms = this.state.last_tick_ms
 
-        this.last_tick_ms = now_ms
+        this.state.last_tick_ms = now_ms
 
         const elapsed_ms = now_ms - last_tick_ms
         const elapsed = elapsed_ms / 1_000 / 60
@@ -86,25 +82,25 @@ export class TimeTracker {
     }
 
     tick(): void {
-        switch (this.state) {
+        switch (this.state.state) {
             case 'work':
             case 'eat': {
                 const time_elapsed_min = this.dt_min()
 
-                this.total_min += time_elapsed_min
+                this.state.total_min += time_elapsed_min
                 this.update_lbl_total()
 
-                switch (this.state) {
+                switch (this.state.state) {
                     case 'work':
-                        this.work_min += time_elapsed_min
+                        this.state.work_min += time_elapsed_min
                         this.update_lbl_work()
                         break
                     case 'eat':
-                        this.eat_min += time_elapsed_min
+                        this.state.eat_min += time_elapsed_min
                         this.update_lbl_eat()
                         break
                     default:
-                        this.state satisfies never
+                        this.state.state satisfies never
                 }
             }; break
 
@@ -112,7 +108,7 @@ export class TimeTracker {
                 break
 
             default:
-                this.state satisfies never
+                this.state.state satisfies never
         }
     }
 
@@ -121,31 +117,31 @@ export class TimeTracker {
     // TODO: move the button hide show code here ?
     go_work(): void {
         this.tick()
-        this.state = 'work'
+        this.state.state = 'work'
     }
 
     go_eat(): void {
         this.tick()
-        this.state = 'eat'
+        this.state.state = 'eat'
     }
 
     go_home(): void {
         this.tick()
-        this.state = 'home'
+        this.state.state = 'home'
     }
 
     ////////// update label
 
     update_lbl_work(): void {
-        this.update_lbl(this.lbl_work, this.work_min)
+        this.update_lbl(this.lbl_work, this.state.work_min)
     }
 
     update_lbl_eat(): void {
-        this.update_lbl(this.lbl_eat, this.eat_min)
+        this.update_lbl(this.lbl_eat, this.state.eat_min)
     }
 
     update_lbl_total(): void {
-        this.update_lbl(this.lbl_total, this.total_min)
+        this.update_lbl(this.lbl_total, this.state.total_min)
     }
 
     update_lbl(label: Label, time_min: number): void {
