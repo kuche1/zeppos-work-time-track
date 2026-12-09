@@ -1,10 +1,14 @@
 import { Draw } from '../../utils/draw/draw'
 import { TimeTracker } from './time_tracker'
+import { setScrollLock } from '@zos/page'
 
 let timer: number | undefined
 
 Page({
     build() {
+        // disable scrolling
+        setScrollLock({ lock: true })
+
         const draw = new Draw()
 
         const tt = new TimeTracker(draw)
