@@ -10,7 +10,7 @@ export class TimeTracker {
     #btn_go_work;
     #btn_go_eat;
     #btn_go_home;
-    #btn_reset_data;
+    #btn_go_reset_data_and_exit;
     constructor(draw) {
         ////////// load state
         this.#state = State.new();
@@ -28,11 +28,7 @@ export class TimeTracker {
         this.#btn_go_work = draw.button(0.05, 0.95, 0.35, 0.95, 'Go Work', () => { this.#go_work(); });
         this.#btn_go_eat = draw.button(0.05, 0.95, 0.35, 0.64, 'Go Eat', () => { this.#go_eat(); });
         this.#btn_go_home = draw.button(0.05, 0.95, 0.66, 0.95, 'Go Home', () => { this.#go_home(); });
-        this.#btn_reset_data = draw.button(0.05, 0.95, 0.35, 0.95, 'Reset Data and Exit', () => {
-            // TODO: maybe make 1 more fnc - this.#reset_data or maybe this.#go_exit
-            // and call it here
-            exit();
-        });
+        this.#btn_go_reset_data_and_exit = draw.button(0.05, 0.95, 0.35, 0.95, 'Reset Data and Exit', () => { this.#go_reset_data_and_exit(); });
         this.#widget_hide_show_based_on_state();
         //////////
         this.tick();
@@ -42,8 +38,8 @@ export class TimeTracker {
         const last_tick_ms = this.#state.last_tick_ms;
         this.#state.last_tick_ms = now_ms;
         const elapsed_ms = now_ms - last_tick_ms;
-        const elapsed = elapsed_ms / 1_000 / 60;
-        return elapsed;
+        const elapsed_min = elapsed_ms / 1_000 / 60;
+        return elapsed_min;
     }
     tick() {
         switch (this.#state.state) {
@@ -80,19 +76,19 @@ export class TimeTracker {
                 this.#btn_go_work.hide();
                 this.#btn_go_eat.show();
                 this.#btn_go_home.show();
-                this.#btn_reset_data.hide();
+                this.#btn_go_reset_data_and_exit.hide();
                 break;
             case 'eat':
                 this.#btn_go_work.show();
                 this.#btn_go_eat.hide();
                 this.#btn_go_home.hide();
-                this.#btn_reset_data.hide();
+                this.#btn_go_reset_data_and_exit.hide();
                 break;
             case 'home':
                 this.#btn_go_work.hide();
                 this.#btn_go_eat.hide();
                 this.#btn_go_home.hide();
-                this.#btn_reset_data.show();
+                this.#btn_go_reset_data_and_exit.show();
                 break;
             default:
                 this.#state.state;
@@ -117,6 +113,10 @@ export class TimeTracker {
         this.#state.state = 'home';
         this.#state.save_to_persistent_storage();
         this.#widget_hide_show_based_on_state();
+    }
+    #go_reset_data_and_exit() {
+        this.#state.clear_persistent_storage();
+        exit();
     }
     ////////// update label
     #update_lbl_work() {

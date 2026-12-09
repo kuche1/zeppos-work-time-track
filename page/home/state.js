@@ -45,4 +45,7 @@ export class State {
     save_to_persistent_storage() {
         localStorage.setItem('state', JSON.stringify(this));
     }
+    clear_persistent_storage() {
+        localStorage.clear();
+    }
 }
