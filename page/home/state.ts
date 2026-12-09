@@ -1,4 +1,4 @@
-import { localStorage } from '@zos/storage'
+import * as persistent_storage from '../../utils/persistent_storage'
 
 const KEY_NAME = 'state'
 
@@ -36,8 +36,8 @@ export class State {
     }
 
     static new(): State {
-        const raw = localStorage.getItem(KEY_NAME, undefined) as string | undefined
-        if (raw === undefined) {
+        const res = persistent_storage.load(KEY_NAME)
+        if (res === undefined) {
             // TODO: signify that this is not from persistent storage
             // actually, now that i think about it, `tick` should probable be here
             // since we would not have to worry about `last_tick_ms` being initialised on startup
@@ -45,6 +45,8 @@ export class State {
             // `tick` be a separate thing
             return this.#new_clean()
         }
+
+        const raw = res as string
 
         const parsed = JSON.parse(raw) as State
 
@@ -56,10 +58,10 @@ export class State {
     // TODO: maybe call this in on_destroy, just in case
     // TODO: test that this actually works
     save_to_persistent_storage(): void {
-        localStorage.setItem(KEY_NAME, JSON.stringify(this))
+        persistent_storage.save(KEY_NAME, JSON.stringify(this))
     }
 
     clear_persistent_storage(): void {
-        localStorage.clear()
+        persistent_storage.clear()
     }
 }
