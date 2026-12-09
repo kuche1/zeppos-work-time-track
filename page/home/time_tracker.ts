@@ -63,9 +63,9 @@ export class TimeTracker {
         this.#state.last_tick_ms = now_ms
 
         const elapsed_ms = now_ms - last_tick_ms
-        const elapsed = elapsed_ms / 1_000 / 60
+        const elapsed_min = elapsed_ms / 1_000 / 60
 
-        return elapsed
+        return elapsed_min
     }
 
     tick(): void {
