@@ -14,7 +14,7 @@ export class TimeTracker {
     #state: State
 
     constructor(draw: Draw) {
-        this.#state = State.new_clean()
+        this.#state = State.new()
 
         //////////
 

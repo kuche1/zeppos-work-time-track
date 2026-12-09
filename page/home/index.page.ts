@@ -15,6 +15,6 @@ Page({
     },
 
     onDestroy() {
-        clearInterval(timer)
+        if (timer !== undefined) clearInterval(timer)
     },
 })

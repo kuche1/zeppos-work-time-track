@@ -9,7 +9,7 @@ export class TimeTracker {
     #lbl_total;
     #state;
     constructor(draw) {
-        this.#state = State.new_clean();
+        this.#state = State.new();
         //////////
         draw.label(0, LABELS_MEET_POINT_X, 0.15, 0.20, 'Work:', 'right');
         draw.label(0, LABELS_MEET_POINT_X, 0.20, 0.25, 'Eat:', 'right');

@@ -10,6 +10,7 @@ Page({
         // cannot get interrupted by setInterval's callback
     },
     onDestroy() {
-        clearInterval(timer);
+        if (timer !== undefined)
+            clearInterval(timer);
     },
 });

@@ -1,3 +1,4 @@
+// import { localStorage } from '@zos/storage'
 
 export class State {
     work_min: number
@@ -22,7 +23,7 @@ export class State {
         this.state = f.state
     }
 
-    static new_clean(): State {
+    static #new_clean(): State {
         return new State({
             work_min: -60 * 7.5,
             eat_min: -60 * 0.5,
@@ -30,5 +31,25 @@ export class State {
             last_tick_ms: Date.now(), // TODO: we need a scene leading to this one with a single "enter office" button
             state: 'work',
         })
+    }
+
+    static new(): State {
+        return this.#new_clean()
+
+        // TODO: unfinished
+
+        // const raw = localStorage.getItem('time_tracker_state', undefined) as string | undefined
+
+        // if (raw === undefined) {
+        //     // TODO: signify that this is not from persistent storage
+        //     // actually, now that i think about it, `tick` should probable be here
+        //     // since we would not have to worry about `last_tick_ms` being initialised on startup
+        //     // BUT there is still the `tick` timeout in main, so maybe we should add `redraw` and leave
+        //     // `tick` be a separate thing
+        //     return this.#new_clean()
+        // }
+
+        // // TODO: maybe add a check that makes sure that the loaded thing really is `State`
+        // return JSON.parse(raw) as State
     }
 }
