@@ -11,6 +11,7 @@ export class TimeTracker {
     #btn_go_eat;
     #btn_go_home;
     #btn_go_reset_data_and_exit;
+    #timer_update_screen;
     constructor(draw) {
         ////////// load state
         this.#state = State.new();
@@ -30,8 +31,12 @@ export class TimeTracker {
         this.#btn_go_home = draw.button(0.05, 0.95, 0.66, 0.95, 'Go Home', () => { this.#go_home(); });
         this.#btn_go_reset_data_and_exit = draw.button(0.05, 0.95, 0.35, 0.95, 'Reset Data and Exit', () => { this.#go_reset_data_and_exit(); });
         this.#widget_hide_show_based_on_state();
-        //////////
-        this.tick();
+        ////////// update screen
+        this.#tick();
+        ////////// periodically update screen
+        this.#timer_update_screen = setInterval(() => { this.#tick(); }, 1_000);
+        // claude told me that in JS a funmction that has not yet returned
+        // cannot get interrupted by setInterval's callback
     }
     #dt_min() {
         const now_ms = Date.now();
@@ -41,7 +46,7 @@ export class TimeTracker {
         const elapsed_min = elapsed_ms / 1_000 / 60;
         return elapsed_min;
     }
-    tick() {
+    #tick() {
         switch (this.#state.state) {
             case 'work':
             case 'eat':
@@ -94,28 +99,30 @@ export class TimeTracker {
                 this.#state.state;
         }
     }
-    // TODO: WTF???? was this even called????
     on_destroy() {
-        // 1) when i send a new build to the simulator the old one does not get saved
-        // 2) just in case
-        this.#state.save_to_persistent_storage();
+        //// TODO: this is fucked up, if i save to persistent storage here i will essentially undo
+        //// the memory clear that I would want when going home
+        // // 1) when i send a new build to the simulator the old one does not get saved
+        // // 2) just in case
+        // this.#state.save_to_persistent_storage()
+        clearInterval(this.#timer_update_screen);
     }
     ////////// state change
     // TODO: should all these be moved to `State` ?
     #go_work() {
-        this.tick();
+        this.#tick();
         this.#state.state = 'work';
         this.#state.save_to_persistent_storage();
         this.#widget_hide_show_based_on_state();
     }
     #go_eat() {
-        this.tick();
+        this.#tick();
         this.#state.state = 'eat';
         this.#state.save_to_persistent_storage();
         this.#widget_hide_show_based_on_state();
     }
     #go_home() {
-        this.tick();
+        this.#tick();
         this.#state.state = 'home';
         this.#state.save_to_persistent_storage();
         this.#widget_hide_show_based_on_state();
