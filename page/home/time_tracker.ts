@@ -91,7 +91,7 @@ export class TimeTracker {
                 }
             }; break
 
-            case 'home':
+            case 'after-work':
                 break
 
             default:
@@ -122,7 +122,7 @@ export class TimeTracker {
                 this.#btn_go_reset_data_and_exit.hide()
                 break
 
-            case 'home':
+            case 'after-work':
                 this.#btn_go_work.hide()
                 this.#btn_go_eat.hide()
                 this.#btn_go_home.hide()
@@ -166,7 +166,7 @@ export class TimeTracker {
 
     #go_home(): void {
         this.#tick()
-        this.#state.state = 'home'
+        this.#state.state = 'after-work'
         this.#state.save_to_persistent_storage()
         this.#widget_hide_show_based_on_state()
     }

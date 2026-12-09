@@ -38,7 +38,7 @@ export class TimeTracker {
         // claude told me that in JS a funmction that has not yet returned
         // cannot get interrupted by setInterval's callback
     }
-    // TODO: maybe update that shit to tick_and_update_screen
+    // TODO: maybe rename that shit to tick_and_update_screen
     #tick() {
         switch (this.#state.state) {
             case 'before-work':
@@ -66,7 +66,7 @@ export class TimeTracker {
                 }
                 ;
                 break;
-            case 'home':
+            case 'after-work':
                 break;
             default:
                 this.#state.state;
@@ -92,7 +92,7 @@ export class TimeTracker {
                 this.#btn_go_home.hide();
                 this.#btn_go_reset_data_and_exit.hide();
                 break;
-            case 'home':
+            case 'after-work':
                 this.#btn_go_work.hide();
                 this.#btn_go_eat.hide();
                 this.#btn_go_home.hide();
@@ -103,11 +103,13 @@ export class TimeTracker {
         }
     }
     on_destroy() {
-        //// TODO: this is fucked up, if i save to persistent storage here i will essentially undo
-        //// the memory clear that I would want when going home
-        // // 1) when i send a new build to the simulator the old one does not get saved
-        // // 2) just in case
-        // this.#state.save_to_persistent_storage()
+        // ever since we introduced the "before-work" state, we no longer
+        // have a reason to save to persistent storage
+        // EVEN MORE SO, we would introduce incorect behaviour in the case
+        // where we are in the "click to reset data" screen since we would
+        // write outdated data to persistent storage (in this state the
+        // persistent storage is supposed to be fully clean with no
+        // variables present)
         clearInterval(this.#timer_update_screen);
     }
     ////////// state change
@@ -126,7 +128,7 @@ export class TimeTracker {
     }
     #go_home() {
         this.#tick();
-        this.#state.state = 'home';
+        this.#state.state = 'after-work';
         this.#state.save_to_persistent_storage();
         this.#widget_hide_show_based_on_state();
     }

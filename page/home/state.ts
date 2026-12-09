@@ -7,7 +7,7 @@ export class State {
     eat_min: number
     total_min: number
     last_tick_ms: number
-    state: 'before-work' | 'work' | 'eat' | 'home' // TODO: rename `home` to `after-work`
+    state: 'before-work' | 'work' | 'eat' | 'after-work'
 
     ////////// constructor
 
@@ -18,7 +18,7 @@ export class State {
         eat_min: number
         total_min: number
         last_tick_ms: number
-        state: 'before-work' | 'work' | 'eat' | 'home'
+        state: 'before-work' | 'work' | 'eat' | 'after-work'
     }) {
         this.work_min = f.work_min
         this.eat_min = f.eat_min
