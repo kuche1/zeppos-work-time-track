@@ -54,7 +54,6 @@ export class State {
         return new State(parsed)
     }
 
-    // TODO: use the A,B saves, in case setItem is not atomic
     // TODO: maybe call this in on_destroy, just in case
     // TODO: test that this actually works
     save_to_persistent_storage(): void {

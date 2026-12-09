@@ -5,6 +5,9 @@
 // TODO: due to the fucky nature of this new approach, I think we would really
 // benefit from some versioning mechanish
 
+// I don't know if this "slot0, slot1, ptr" thing really is needed, `localStorage.setItem` may
+// turn out to be atomic after all, but I want to be 1000% sure that I won't loose any data
+
 import { localStorage } from '@zos/storage'
 
 // these all need to be the same length so that no user fuckery can mess them up
