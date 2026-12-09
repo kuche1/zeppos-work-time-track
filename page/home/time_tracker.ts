@@ -123,6 +123,14 @@ export class TimeTracker {
         }
     }
 
+    on_destroy(): void {
+        //// TODO: this is fucked up, if i save to persistent storage here i will essentially undo
+        //// the memory clear that I would want when going home
+        // // 1) when i send a new build to the simulator the old one does not get saved
+        // // 2) just in case
+        // this.#state.save_to_persistent_storage()
+    }
+
     ////////// state change
 
     // TODO: should all these be moved to `State` ?

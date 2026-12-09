@@ -94,6 +94,12 @@ export class TimeTracker {
                 this.#state.state;
         }
     }
+    // TODO: WTF???? was this even called????
+    on_destroy() {
+        // 1) when i send a new build to the simulator the old one does not get saved
+        // 2) just in case
+        this.#state.save_to_persistent_storage();
+    }
     ////////// state change
     // TODO: should all these be moved to `State` ?
     #go_work() {
