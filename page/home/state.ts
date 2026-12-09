@@ -40,11 +40,6 @@ export class State {
     static new(): State {
         const res = persistent_storage.load(KEY_NAME)
         if (res === undefined) {
-            // TODO: signify that this is not from persistent storage
-            // actually, now that i think about it, `tick` should probable be here
-            // since we would not have to worry about `last_tick_ms` being initialised on startup
-            // BUT there is still the `tick` timeout in main, so maybe we should add `redraw` and leave
-            // `tick` be a separate thing
             return this.#new_before_work()
         }
 

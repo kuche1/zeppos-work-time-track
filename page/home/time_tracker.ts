@@ -50,20 +50,19 @@ export class TimeTracker {
 
         ////////// update screen
 
-        this.#tick()
+        this.#tick_and_update_screen()
 
         ////////// periodically update screen
 
         this.#timer_update_screen = setInterval(
-            () => { this.#tick() },
+            () => { this.#tick_and_update_screen() },
             1_000,
         )
         // claude told me that in JS a funmction that has not yet returned
         // cannot get interrupted by setInterval's callback
     }
 
-    // TODO: maybe rename that shit to tick_and_update_screen
-    #tick(): void {
+    #tick_and_update_screen(): void {
         switch (this.#state.state) {
             case 'before-work':
                 this.#state.update_last_tick_ms()
@@ -148,24 +147,22 @@ export class TimeTracker {
 
     ////////// state change
 
-    // TODO: should all these be moved to `State` ?
-
     #go_work(): void {
-        this.#tick()
+        this.#tick_and_update_screen()
         this.#state.state = 'work'
         this.#state.save_to_persistent_storage()
         this.#widget_hide_show_based_on_state()
     }
 
     #go_eat(): void {
-        this.#tick()
+        this.#tick_and_update_screen()
         this.#state.state = 'eat'
         this.#state.save_to_persistent_storage()
         this.#widget_hide_show_based_on_state()
     }
 
     #go_home(): void {
-        this.#tick()
+        this.#tick_and_update_screen()
         this.#state.state = 'after-work'
         this.#state.save_to_persistent_storage()
         this.#widget_hide_show_based_on_state()
