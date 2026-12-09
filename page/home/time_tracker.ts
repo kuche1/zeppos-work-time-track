@@ -62,23 +62,17 @@ export class TimeTracker {
         // cannot get interrupted by setInterval's callback
     }
 
-    #dt_min(): number {
-        const now_ms = Date.now()
-        const last_tick_ms = this.#state.last_tick_ms
-
-        this.#state.last_tick_ms = now_ms
-
-        const elapsed_ms = now_ms - last_tick_ms
-        const elapsed_min = elapsed_ms / 1_000 / 60
-
-        return elapsed_min
-    }
-
+    // TODO: maybe rename that shit to tick_and_update_screen
     #tick(): void {
         switch (this.#state.state) {
+            case 'before-work':
+                this.#state.update_last_tick_ms()
+                // update it, otherwise it's going to be an invalid value
+                break
+
             case 'work':
             case 'eat': {
-                const time_elapsed_min = this.#dt_min()
+                const time_elapsed_min = this.#state.update_last_tick_ms() / 1_000 / 60
 
                 this.#state.total_min += time_elapsed_min
                 this.#update_lbl_total()
@@ -107,6 +101,13 @@ export class TimeTracker {
 
     #widget_hide_show_based_on_state(): void {
         switch (this.#state.state) {
+            case 'before-work':
+                this.#btn_go_work.show() // TODO: should we make another button just for clarity?
+                this.#btn_go_eat.hide()
+                this.#btn_go_home.hide()
+                this.#btn_go_reset_data_and_exit.hide()
+                break
+
             case 'work':
                 this.#btn_go_work.hide()
                 this.#btn_go_eat.show()

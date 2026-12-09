@@ -7,7 +7,9 @@ export class State {
     eat_min: number
     total_min: number
     last_tick_ms: number
-    state: 'work' | 'eat' | 'home'
+    state: 'before-work' | 'work' | 'eat' | 'home' // TODO: rename `home` to `after-work`
+
+    ////////// constructor
 
     // wow... what a stupid shorthand workaround type shit
     // for classmethod initialiser
@@ -16,7 +18,7 @@ export class State {
         eat_min: number
         total_min: number
         last_tick_ms: number
-        state: 'work' | 'eat' | 'home'
+        state: 'before-work' | 'work' | 'eat' | 'home'
     }) {
         this.work_min = f.work_min
         this.eat_min = f.eat_min
@@ -25,13 +27,13 @@ export class State {
         this.state = f.state
     }
 
-    static #new_clean(): State {
+    static #new_before_work(): State {
         return new State({
             work_min: -60 * 7.5,
             eat_min: -60 * 0.5,
             total_min: -60 * 8.5,
-            last_tick_ms: Date.now(), // TODO: we need a scene leading to this one with a single "enter office" button
-            state: 'work',
+            last_tick_ms: 0, // this needs to be set later
+            state: 'before-work',
         })
     }
 
@@ -43,7 +45,7 @@ export class State {
             // since we would not have to worry about `last_tick_ms` being initialised on startup
             // BUT there is still the `tick` timeout in main, so maybe we should add `redraw` and leave
             // `tick` be a separate thing
-            return this.#new_clean()
+            return this.#new_before_work()
         }
 
         const raw = res as string
@@ -54,6 +56,8 @@ export class State {
         return new State(parsed)
     }
 
+    ////////// persistent storage
+
     // TODO: maybe call this in on_destroy, just in case
     save_to_persistent_storage(): void {
         persistent_storage.save(KEY_NAME, JSON.stringify(this))
@@ -61,5 +65,21 @@ export class State {
 
     clear_persistent_storage(): void {
         persistent_storage.clear()
+    }
+
+    //////////
+
+    /**
+     * returns the elapsed time in ms
+     */
+    update_last_tick_ms(): number {
+        const now_ms = Date.now()
+        const last_tick_ms = this.last_tick_ms
+
+        this.last_tick_ms = now_ms
+
+        const elapsed_ms = now_ms - last_tick_ms
+
+        return elapsed_ms
     }
 }
