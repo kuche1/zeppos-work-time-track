@@ -13,9 +13,11 @@ export class TimeTracker {
     #state: State
 
     constructor(draw: Draw) {
+        ////////// load state
+
         this.#state = State.new()
 
-        //////////
+        ////////// draw state-independent widgets
 
         draw.label(0, LABELS_MEET_POINT_X, 0.15, 0.20, 'Work:', 'right')
         draw.label(0, LABELS_MEET_POINT_X, 0.20, 0.25, 'Eat:', 'right')
@@ -28,6 +30,8 @@ export class TimeTracker {
         this.#update_lbl_work()
         this.#update_lbl_eat()
         this.#update_lbl_total()
+
+        ////////// draw state-dependent widgets
 
         const btn_go_work = draw.button(0.05, 0.95, 0.35, 0.95, 'Go Work', () => {
             this.#go_work()
@@ -60,6 +64,8 @@ export class TimeTracker {
             exit()
         })
         btn_reset_data.hide()
+
+        //////////
 
         this.tick()
     }
