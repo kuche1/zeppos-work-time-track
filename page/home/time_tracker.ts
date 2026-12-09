@@ -1,7 +1,6 @@
 import { Draw } from '../../utils/draw/draw'
 import { Label } from '../../utils/draw/label'
 import { exit } from '@zos/router'
-import { localStorage } from '@zos/storage'
 import { State } from './state'
 
 const LABELS_MEET_POINT_X = 0.45
@@ -108,15 +107,6 @@ export class TimeTracker {
         }
     }
 
-    // TODO: maybe call this in on_destroy, just in case
-    // TODO: use the A,B saves, in case setItem is not atomic
-    // TODO: implement load
-    // TODO: clear the storage when exiting
-    // TODO: should this be a method of the state?
-    // TODO: test that this actually works
-    #save_to_persistent_storage(): void {
-        localStorage.setItem('time_tracker_state', JSON.stringify(this.#state))
-    }
 
     ////////// state change
 
@@ -126,19 +116,19 @@ export class TimeTracker {
     #go_work(): void {
         this.tick()
         this.#state.state = 'work'
-        this.#save_to_persistent_storage()
+        this.#state.save_to_persistent_storage()
     }
 
     #go_eat(): void {
         this.tick()
         this.#state.state = 'eat'
-        this.#save_to_persistent_storage()
+        this.#state.save_to_persistent_storage()
     }
 
     #go_home(): void {
         this.tick()
         this.#state.state = 'home'
-        this.#save_to_persistent_storage()
+        this.#state.save_to_persistent_storage()
     }
 
     ////////// update label

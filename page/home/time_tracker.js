@@ -1,5 +1,4 @@
 import { exit } from '@zos/router';
-import { localStorage } from '@zos/storage';
 import { State } from './state';
 const LABELS_MEET_POINT_X = 0.45;
 const LABELS_SPACE_X = 0.01;
@@ -87,32 +86,23 @@ export class TimeTracker {
                 this.#state.state;
         }
     }
-    // TODO: maybe call this in on_destroy, just in case
-    // TODO: use the A,B saves, in case setItem is not atomic
-    // TODO: implement load
-    // TODO: clear the storage when exiting
-    // TODO: should this be a method of the state?
-    // TODO: test that this actually works
-    #save_to_persistent_storage() {
-        localStorage.setItem('time_tracker_state', JSON.stringify(this.#state));
-    }
     ////////// state change
     // TODO: should all these be moved to `State` ?
     // TODO: move the button hide show code here ?
     #go_work() {
         this.tick();
         this.#state.state = 'work';
-        this.#save_to_persistent_storage();
+        this.#state.save_to_persistent_storage();
     }
     #go_eat() {
         this.tick();
         this.#state.state = 'eat';
-        this.#save_to_persistent_storage();
+        this.#state.save_to_persistent_storage();
     }
     #go_home() {
         this.tick();
         this.#state.state = 'home';
-        this.#save_to_persistent_storage();
+        this.#state.save_to_persistent_storage();
     }
     ////////// update label
     #update_lbl_work() {

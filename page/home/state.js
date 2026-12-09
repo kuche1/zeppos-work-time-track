@@ -1,4 +1,4 @@
-// import { localStorage } from '@zos/storage'
+import { localStorage } from '@zos/storage';
 export class State {
     work_min;
     eat_min;
@@ -37,5 +37,12 @@ export class State {
         // }
         // // TODO: maybe add a check that makes sure that the loaded thing really is `State`
         // return JSON.parse(raw) as State
+    }
+    // TODO: use the A,B saves, in case setItem is not atomic
+    // TODO: clear the storage when exiting
+    // TODO: maybe call this in on_destroy, just in case
+    // TODO: test that this actually works
+    save_to_persistent_storage() {
+        localStorage.setItem('state', JSON.stringify(this));
     }
 }
