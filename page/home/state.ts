@@ -58,7 +58,6 @@ export class State {
 
     ////////// persistent storage
 
-    // TODO: maybe call this in on_destroy, just in case
     save_to_persistent_storage(): void {
         persistent_storage.save(KEY_NAME, JSON.stringify(this))
     }

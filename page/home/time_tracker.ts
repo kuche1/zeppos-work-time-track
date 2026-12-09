@@ -135,11 +135,13 @@ export class TimeTracker {
     }
 
     on_destroy(): void {
-        //// TODO: this is fucked up, if i save to persistent storage here i will essentially undo
-        //// the memory clear that I would want when going home
-        // // 1) when i send a new build to the simulator the old one does not get saved
-        // // 2) just in case
-        // this.#state.save_to_persistent_storage()
+        // ever since we introduced the "before-work" state, we no longer
+        // have a reason to save to persistent storage
+        // EVEN MORE SO, we would introduce incorect behaviour in the case
+        // where we are in the "click to reset data" screen since we would
+        // write outdated data to persistent storage (in this state the
+        // persistent storage is supposed to be fully clean with no
+        // variables present)
 
         clearInterval(this.#timer_update_screen)
     }
