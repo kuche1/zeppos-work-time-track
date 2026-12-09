@@ -14,7 +14,7 @@ export class TimeTracker {
     constructor(draw) {
         ////////// load state
         this.#state = State.new();
-        ////////// draw state-independent widgets
+        ////////// draw labels
         draw.label(0, LABELS_MEET_POINT_X, 0.15, 0.20, 'Work:', 'right');
         draw.label(0, LABELS_MEET_POINT_X, 0.20, 0.25, 'Eat:', 'right');
         draw.label(0, LABELS_MEET_POINT_X, 0.25, 0.30, 'Total:', 'right');
@@ -24,9 +24,8 @@ export class TimeTracker {
         this.#update_lbl_work();
         this.#update_lbl_eat();
         this.#update_lbl_total();
-        ////////// draw state-dependent widgets
+        ////////// draw buttons
         this.#btn_go_work = draw.button(0.05, 0.95, 0.35, 0.95, 'Go Work', () => { this.#go_work(); });
-        this.#btn_go_work.hide();
         this.#btn_go_eat = draw.button(0.05, 0.95, 0.35, 0.64, 'Go Eat', () => { this.#go_eat(); });
         this.#btn_go_home = draw.button(0.05, 0.95, 0.66, 0.95, 'Go Home', () => { this.#go_home(); });
         this.#btn_reset_data = draw.button(0.05, 0.95, 0.35, 0.95, 'Reset Data and Exit', () => {
@@ -34,7 +33,7 @@ export class TimeTracker {
             // and call it here
             exit();
         });
-        this.#btn_reset_data.hide();
+        this.#widget_hide_show_based_on_state();
         //////////
         this.tick();
     }
@@ -75,35 +74,49 @@ export class TimeTracker {
                 this.#state.state;
         }
     }
+    #widget_hide_show_based_on_state() {
+        switch (this.#state.state) {
+            case 'work':
+                this.#btn_go_work.hide();
+                this.#btn_go_eat.show();
+                this.#btn_go_home.show();
+                this.#btn_reset_data.hide();
+                break;
+            case 'eat':
+                this.#btn_go_work.show();
+                this.#btn_go_eat.hide();
+                this.#btn_go_home.hide();
+                this.#btn_reset_data.hide();
+                break;
+            case 'home':
+                this.#btn_go_work.hide();
+                this.#btn_go_eat.hide();
+                this.#btn_go_home.hide();
+                this.#btn_reset_data.show();
+                break;
+            default:
+                this.#state.state;
+        }
+    }
     ////////// state change
     // TODO: should all these be moved to `State` ?
-    // TODO: move the button hide show code here ?
     #go_work() {
         this.tick();
         this.#state.state = 'work';
         this.#state.save_to_persistent_storage();
-        this.#btn_go_work.hide();
-        this.#btn_go_eat.show();
-        this.#btn_go_home.show();
-        this.#btn_reset_data.hide();
+        this.#widget_hide_show_based_on_state();
     }
     #go_eat() {
         this.tick();
         this.#state.state = 'eat';
         this.#state.save_to_persistent_storage();
-        this.#btn_go_work.show();
-        this.#btn_go_eat.hide();
-        this.#btn_go_home.hide();
-        this.#btn_reset_data.hide();
+        this.#widget_hide_show_based_on_state();
     }
     #go_home() {
         this.tick();
         this.#state.state = 'home';
         this.#state.save_to_persistent_storage();
-        this.#btn_go_work.hide();
-        this.#btn_go_eat.hide();
-        this.#btn_go_home.hide();
-        this.#btn_reset_data.show();
+        this.#widget_hide_show_based_on_state();
     }
     ////////// update label
     #update_lbl_work() {
