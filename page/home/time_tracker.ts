@@ -195,8 +195,17 @@ export class TimeTracker {
             sign = '-'
         }
 
-        const hours = Math.trunc(time_min / 60)
-        const minutes = (time_min - (hours * 60)).toFixed(4)
-        label.set_text(`${sign}${hours}:${minutes}`)
+        let time_sec = Math.trunc(time_min * 60)
+
+        const hours = Math.trunc(time_sec / (60 * 60))
+        time_sec -= hours * 60 * 60
+
+        const minutes = Math.trunc(time_sec / 60)
+        time_sec -= minutes * 60
+
+        const seconds = time_sec
+
+        const pad = (n: number): string => String(n).padStart(2, '0')
+        label.set_text(`${sign}${hours}:${pad(minutes)}.${pad(seconds)}`)
     }
 }

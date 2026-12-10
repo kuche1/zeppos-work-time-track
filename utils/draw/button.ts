@@ -1,7 +1,7 @@
 import * as hmUI from '@zos/ui'
 import { px } from '@zos/utils'
 
-const HOLD_MS = 2_500
+const HOLD_MS = 2_200
 
 export class Button {
     #hm_ui_widget
