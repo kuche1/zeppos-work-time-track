@@ -1,6 +1,9 @@
 import * as hmUI from '@zos/ui'
 import { TEXT_SIZE } from './define'
 
+const COLOR_HIGHLIGHT_ON = 0x00ff00 // green
+const COLOR_HIGHLIGHT_OFF = 0xffffff // white
+
 export class Label {
     #hm_ui_widget
 
@@ -24,7 +27,7 @@ export class Label {
         this.#hm_ui_widget = hmUI.createWidget(hmUI.widget.TEXT, {
             x: x, y: y, w: w, h: h,
             text: text,
-            color: 0xffffff, // TODO: is this stylish enough?
+            color: COLOR_HIGHLIGHT_OFF,
             text_size: TEXT_SIZE,
             align_h: ah,
             align_v: hmUI.align.CENTER_V,
@@ -39,5 +42,13 @@ export class Label {
         // this does not work with: 
         // - number
         this.#hm_ui_widget.setProperty(hmUI.prop.TEXT, text_cooked)
+    }
+
+    set_highligt(on_or_off: boolean): void {
+        if (on_or_off) {
+            this.#hm_ui_widget.setProperty(hmUI.prop.COLOR, COLOR_HIGHLIGHT_ON)
+        } else {
+            this.#hm_ui_widget.setProperty(hmUI.prop.COLOR, COLOR_HIGHLIGHT_OFF)
+        }
     }
 }

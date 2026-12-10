@@ -108,6 +108,11 @@ export class TimeTracker {
                 this.#btn_go_eat.hide()
                 this.#btn_go_home.hide()
                 this.#btn_go_reset_data_and_exit.hide()
+
+                this.#lbl_work.set_highligt(false)
+                this.#lbl_eat.set_highligt(false)
+                this.#lbl_total.set_highligt(false)
+
                 break
 
             case 'work':
@@ -115,6 +120,11 @@ export class TimeTracker {
                 this.#btn_go_eat.show()
                 this.#btn_go_home.show()
                 this.#btn_go_reset_data_and_exit.hide()
+
+                this.#lbl_work.set_highligt(true)
+                this.#lbl_eat.set_highligt(false)
+                this.#lbl_total.set_highligt(true)
+
                 break
 
             case 'eat':
@@ -122,6 +132,11 @@ export class TimeTracker {
                 this.#btn_go_eat.hide()
                 this.#btn_go_home.hide()
                 this.#btn_go_reset_data_and_exit.hide()
+
+                this.#lbl_work.set_highligt(false)
+                this.#lbl_eat.set_highligt(true)
+                this.#lbl_total.set_highligt(true)
+
                 break
 
             case 'after-work':
@@ -129,6 +144,11 @@ export class TimeTracker {
                 this.#btn_go_eat.hide()
                 this.#btn_go_home.hide()
                 this.#btn_go_reset_data_and_exit.show()
+
+                this.#lbl_work.set_highligt(false)
+                this.#lbl_eat.set_highligt(false)
+                this.#lbl_total.set_highligt(false)
+
                 break
 
             default:
