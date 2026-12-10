@@ -1,5 +1,5 @@
 import * as hmUI from '@zos/ui';
-import { px } from '@zos/utils';
+import { TEXT_SIZE } from './define';
 export class Label {
     #hm_ui_widget;
     constructor(x, w, y, h, text, align_x) {
@@ -21,7 +21,7 @@ export class Label {
             x: x, y: y, w: w, h: h,
             text: text,
             color: 0xffffff, // TODO: is this stylish enough?
-            text_size: px(36),
+            text_size: TEXT_SIZE,
             align_h: ah,
             align_v: hmUI.align.CENTER_V,
         });

@@ -1,6 +1,6 @@
 import * as hmUI from '@zos/ui';
-import { px } from '@zos/utils';
-const HOLD_MS = 2_500;
+import { TEXT_SIZE } from './define';
+const HOLD_MS = 2_200;
 export class Button {
     #hm_ui_widget;
     #ai_hold_timer;
@@ -12,7 +12,7 @@ export class Button {
             normal_color: 0x333333, // TODO: make this more stylish
             press_color: 0x666666,
             text: text,
-            text_size: px(36),
+            text_size: TEXT_SIZE,
         });
         // ai-generated code // TODO: rewrite?
         {
