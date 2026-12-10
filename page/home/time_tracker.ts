@@ -3,8 +3,11 @@ import { Label } from '../../utils/draw/label'
 import { exit } from '@zos/router'
 import { State } from './state'
 
-const LABELS_MEET_POINT_X = 0.45
-const LABELS_SPACE_X = 0.01
+const LABELS_STATIC_Y_FROM = 0.15
+const LABELS_STATIC_Y_TO = 0.20
+
+const LABELS_DYNAMIC_Y_FROM = 0.21
+const LABELS_DYNAMIC_Y_TO = 0.26
 
 export class TimeTracker {
     #state: State
@@ -24,13 +27,13 @@ export class TimeTracker {
 
         ////////// draw labels
 
-        draw.label(0, LABELS_MEET_POINT_X, 0.15, 0.20, 'Work:', 'right')
-        draw.label(0, LABELS_MEET_POINT_X, 0.20, 0.25, 'Eat:', 'right')
-        draw.label(0, LABELS_MEET_POINT_X, 0.25, 0.30, 'Total:', 'right')
+        draw.label(0.00, 0.33, LABELS_STATIC_Y_FROM, LABELS_STATIC_Y_TO, 'Work')
+        draw.label(0.33, 0.66, LABELS_STATIC_Y_FROM, LABELS_STATIC_Y_TO, 'Eat')
+        draw.label(0.66, 1.00, LABELS_STATIC_Y_FROM, LABELS_STATIC_Y_TO, 'Total')
 
-        this.#lbl_work = draw.label(LABELS_MEET_POINT_X + LABELS_SPACE_X, 0.9, 0.15, 0.20, '', 'left')
-        this.#lbl_eat = draw.label(LABELS_MEET_POINT_X + LABELS_SPACE_X, 0.9, 0.20, 0.25, '', 'left')
-        this.#lbl_total = draw.label(LABELS_MEET_POINT_X + LABELS_SPACE_X, 0.9, 0.25, 0.30, '', 'left')
+        this.#lbl_work = draw.label(0.00, 0.33, LABELS_DYNAMIC_Y_FROM, LABELS_DYNAMIC_Y_TO, '')
+        this.#lbl_eat = draw.label(0.33, 0.66, LABELS_DYNAMIC_Y_FROM, LABELS_DYNAMIC_Y_TO, '',)
+        this.#lbl_total = draw.label(0.66, 1.00, LABELS_DYNAMIC_Y_FROM, LABELS_DYNAMIC_Y_TO, '')
 
         this.#update_lbl_work()
         this.#update_lbl_eat()
